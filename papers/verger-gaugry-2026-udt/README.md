@@ -48,7 +48,9 @@ and the terminal even state **is**. The density of a trajectory is
   the many-seed CRT control, the withdrawal of an earlier smooth-pair
   "obstruction" that the literature contradicts, and — new on 20 Nov 2026 —
   the corollary [`conjecture-3.1/corollary.pdf`](conjecture-3.1/corollary.pdf)
-  restricting any counterexample to 3.1, deduced from VG's definition
+  (6 pp) restricting any counterexample to 3.1 — including the unconditional
+  1.78% fraction that needs no hypothesis on the density — deduced from VG's
+  definition
   together with P138's estimates (no priority claimed), with the
   mathematical versus prefix-only wave classification separated by an exact
   regression.
@@ -67,3 +69,9 @@ bash papers/verger-gaugry-2026-udt/verification/run_all.sh
 Outputs are written to `verification/logs/`. Counts obtained by truncating a
 search are **labelled as truncated in the output itself**, as are observations
 made on finite (hence non-divergent) orbits.
+
+## Licensing
+
+Code MIT, exposition CC BY 4.0, third-party notices and the source papers in
+[`../../LICENSING.md`](../../LICENSING.md). The conjectures and the imported
+theorems belong to the cited authors.

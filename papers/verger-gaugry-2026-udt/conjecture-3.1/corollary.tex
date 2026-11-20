@@ -31,7 +31,11 @@ $o(N)$; consequently the proportion of ascending steps that sit in a wave
 generating some prime $>X_N$ tends to $1$, and at least
 $2-\log_23=0.4150\ldots$ of \emph{all} steps are of that kind. Quantitatively,
 and without assuming $\delta=0$, $\delta\ge(3\kappa/2C)\,a_C^{3/2}$ with
-$a_C=\limsup_N L_N/N$ and $\kappa=4\sqrt6/(3\sqrt{\log(9/2)})$.
+$a_C=\limsup_N L_N/N$ and $\kappa=4\sqrt6/(3\sqrt{\log(9/2)})$. Dropping the
+hypothesis $\delta=0$ entirely, $C=1$ and $\delta\le1$ still leave at least
+$2-\log_23-(\log(9/2)/24)^{1/3}=0.0178279\ldots$ of all transitions ascending
+inside waves that generate a prime above $(\log N)^{3/2}$, whatever the prime
+density.
 \end{abstract}
 
 \section{Setting and notation}
@@ -255,6 +259,37 @@ one large generated prime contributes all $k-1$ of its ascending edges to the
 count. Statements (iii) and (iv) are limiting statements: they hold for every
 sufficiently long prefix, with the threshold depending on $q_0$, $C$ and the
 orbit, not uniformly in these.
+\end{remark}
+
+\begin{remark}[an unconditional fraction, for every prime density]
+\label{rem:uncond}
+A positive --- if much smaller --- form of Corollary~\ref{cor:main}(iv) needs
+no hypothesis on $\delta$ at all. The cutoff in \eqref{eq:301} places every
+element of $U(X)$ among the primes $\le X$, so $|U(X)|\le\pi(X)$ and
+$\delta\in[0,1]$ always, as recorded in \cite[\S3]{VG}. Take $C=1$ in
+Theorem~\ref{thm:quant}: from $1\ge\delta\ge(3\kappa/2)a_1^{3/2}$,
+\[
+a_1\ \le\ \Bigl(\frac{2}{3\kappa}\Bigr)^{2/3}
+     =\Bigl(\frac{\sqrt{D_0}}{2\sqrt6}\Bigr)^{2/3}
+     =\Bigl(\frac{D_0}{24}\Bigr)^{1/3}
+     =0.3972095190003476\ldots,\qquad D_0=\log(9/2),
+\]
+using $\kappa=4\sqrt6/(3\sqrt{D_0})$. Since
+$\liminf(K_N-L_N)/(N-1)\ge\liminf K_N/(N-1)-\limsup L_N/(N-1)
+=\delta_*-a_1$, every hypothetical divergent positive orbit satisfies
+\[
+\liminf_{N\to\infty}\frac{K_N-L_N}{N-1}
+\ \ge\ 2-\log_23-\Bigl(\frac{\log(9/2)}{24}\Bigr)^{1/3}
+\ =\ 0.0178279802784963\ldots
+\]
+In words: \emph{at least $1.78\%$ of all odd-to-odd transitions, in the lower
+limit, are ascending transitions lying in waves that generate a prime above
+$(\log N)^{3/2}$} --- natural logarithm, $C=1$ --- and this holds whatever the
+orbit's prime density. The deduction uses \cite{P138} twice: equation~(34),
+through Lemma~\ref{lem:K}, for $\delta_*$, and equation~(6), through
+Theorem~\ref{thm:quant}, for the bound on $a_1$. The $41.5\%$ of
+Corollary~\ref{cor:main}(iv) stays tied to $\delta=0$; what survives for
+every density is $1.78\%$.
 \end{remark}
 
 \begin{remark}[what is \emph{not} used]

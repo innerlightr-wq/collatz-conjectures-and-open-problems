@@ -17,11 +17,43 @@ This repository makes **no claim about the Collatz conjecture itself**.
 
 A counterexample to 3.1 would have to be a divergent orbit in which, for every
 constant `C`, essentially all ascending steps — and at least 41.5% of all
-steps — sit in waves generating a prime larger than `C(log N)^{3/2}`
-([corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf)).
+steps — sit in waves generating a prime larger than `C(log N)^{3/2}`. Without
+any hypothesis on the density, at least 1.78% of all transitions of any
+divergent orbit must be ascending steps in waves generating a prime above
+`(log N)^{3/2}`
+([corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf), 6 pp).
+
+Conjecture 3.2 was settled in prior work: the first-step argument in the
+paragraphs immediately following Corollary 6 (equation (33)) of
+[rStation Paper 138](https://rstation.ai/problems/collatz/papers/138) v1,
+13 November 2026, which makes both terms of `3(μ+1)/2 − (3μ+1)/2 = 1` into
+S-units. The proof shipped here,
+[`conjecture-3.2/proof.pdf`](papers/verger-gaugry-2026-udt/conjecture-3.2/proof.pdf),
+is an **independent presentation of that same first step**, written with
+Størmer's theorem (in Lehmer's effective form) in place of the two-variable
+unit-equation theorem. It claims no priority.
 
 Paper entry: [`papers/verger-gaugry-2026-udt/`](papers/verger-gaugry-2026-udt/) ·
 Bibliography: [`BIBLIOGRAPHY.md`](papers/verger-gaugry-2026-udt/BIBLIOGRAPHY.md)
+
+### The two PDFs and the verification package
+
+| | |
+|---|---|
+| Conjecture 3.2, proof | [`conjecture-3.2/proof.pdf`](papers/verger-gaugry-2026-udt/conjecture-3.2/proof.pdf) ([TeX](papers/verger-gaugry-2026-udt/conjecture-3.2/proof.tex)) |
+| Conjecture 3.1, corollary | [`conjecture-3.1/corollary.pdf`](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf) ([TeX](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.tex)) |
+| Conjecture 3.1, progress report | [`conjecture-3.1/PROGRESS.md`](papers/verger-gaugry-2026-udt/conjecture-3.1/PROGRESS.md) |
+| Verification package | [`verification/`](papers/verger-gaugry-2026-udt/verification) — [scripts](papers/verger-gaugry-2026-udt/verification/scripts), [reference logs](papers/verger-gaugry-2026-udt/verification/logs) |
+
+Reproduce every computation from a clean checkout with one command (Python 3
+standard library only, no network, 20 s measured):
+
+```bash
+bash papers/verger-gaugry-2026-udt/verification/run_all.sh
+```
+
+It rewrites the reference logs in place; they are committed, so `git diff`
+after a run shows whether your machine reproduced them.
 
 ## How to use this repository
 
@@ -34,7 +66,8 @@ Bibliography: [`BIBLIOGRAPHY.md`](papers/verger-gaugry-2026-udt/BIBLIOGRAPHY.md)
   literature establishes, what was independently checked here, and what the
   entry contributes. Prior work is credited at the point where the argument
   appears.
-* **Reproduce.** Each paper directory has one command; see its README.
+* **Reproduce.** One command per paper directory, given above and in each
+  paper README, with the reference logs committed for comparison.
 
 ## Status vocabulary
 
@@ -56,8 +89,15 @@ versioned URLs beside each source; truncated counts and finite observations
 labelled in the generated output; different maps kept distinct; and withdrawn
 claims corrected in place, with a reason and a date.
 
-## Licence
+## Licensing
 
-Not yet set — to be chosen before publication. The verification scripts are
-original to this repository; the mathematical statements belong to the cited
-authors.
+Original **verification code** (`verification/scripts/*.py`, `run_all.sh`) is
+[MIT](LICENSE-MIT). Original **exposition** — the Markdown documents and the
+TeX sources and PDFs under `papers/*/conjecture-*/` — is
+[CC BY 4.0](LICENSE-CC-BY-4.0). Attribute as *Elias De Jesús, “Collatz
+conjectures and open problems”, 2026*, with a link to this repository.
+
+**No licence here covers other authors' work.** The conjectures, their
+numbering, the wave terminology and the imported theorems belong to the cited
+papers, which are linked in [`LICENSING.md`](LICENSING.md) and in each
+bibliography. That file carries the full third-party notices.

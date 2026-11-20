@@ -126,6 +126,27 @@ The proof: if `L_N ≥ ηN` along a subsequence, the counted successors are
    generates a prime `> X_N` tends to `1`;
 4. `liminf (K_N − L_N)/(N−1) ≥ δ_* ≈ 41.5%` of **all** transitions.
 
+**An unconditional fraction, for every prime density.** The hypothesis
+`δ = 0` can be dropped entirely. The cutoff in (3.0.1) puts every element of
+`U(X)` among the primes `≤ X`, so `|U(X)| ≤ π(X)` and `δ ∈ [0,1]` always.
+Taking `C = 1` in the quantitative form, `1 ≥ δ ≥ (3κ/2)a_1^{3/2}` gives
+
+> `a_1 ≤ (2/(3κ))^{2/3} = (log(9/2)/24)^{1/3} = 0.3972095190003476…`,
+
+and `liminf (K_N − L_N)/(N−1) ≥ δ_* − a_1` yields, for **every** hypothetical
+divergent positive orbit:
+
+> `liminf (K_N − L_N)/(N−1) ≥ 2 − log₂3 − (log(9/2)/24)^{1/3}
+> = 0.0178279802784963…`
+
+In words: **at least 1.78% of all odd-to-odd transitions, in the lower limit,
+are ascending transitions lying in waves that generate a prime above
+`(log N)^{3/2}`** (natural logarithm, `C = 1`) — whatever the orbit's prime
+density. The deduction uses Paper 138 twice: equation (34) for `δ_*` and
+equation (6) for the bound on `a_1`. The 41.5% figure above stays tied to
+`δ = 0`; 1.78% is what survives for every density.
+([`corollary.pdf`](corollary.pdf), Remark 7.)
+
 **Exactly what this counts.** `K_N − L_N` counts *edges*, not primes: indices
 `i < N−1` with `e_i = 1` whose containing wave generates at least one prime
 above the cutoff. The disqualifying prime may sit anywhere in that wave — in
