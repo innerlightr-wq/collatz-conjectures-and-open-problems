@@ -128,6 +128,48 @@ states `(∃ M, Odd M ∧ DivergentOrbit M) ↔ (∃ m, Odd m ∧ ZeroConfined m
 **existence** equivalence between seeds, with no same-orbit, tail or
 density-preservation content. Nothing in it applies to the density of a given
 trajectory, and the dictionary between accelerated odd steps and half-step
-waves would have to be written first. EOC Revision 9 §12.1 was not available
-in this run; if it contains a lemma about a fixed orbit's selected states, it
-should be cited at Step 3 with its exact hypotheses.
+waves would have to be written first.
+
+**EOC Revision 9, §12.1 "External arithmetic"** (De Jesús, Zenodo
+[10.5281/zenodo.23817297](https://doi.org/10.5281/zenodo.23817297), concept
+[…20569293](https://doi.org/10.5281/zenodo.20569293), 37 pp.; the supplied
+file is textually identical to the deposited one) — **inspected; it supplies
+no lemma for Step 3, and here is exactly what it does say.** It is an
+applicability audit of external arithmetic against the cleared-denominator
+object `B_N(D,χ) = C_N + 3^N χ`, an `(N+1)`-term sum of `{2,3}`-units. Its
+three findings:
+
+* p-adic lower bounds for linear forms in logarithms bound *a product minus
+  one*, never a sum of three or more terms; their constants are at best
+  geometric in the number of logarithms; and at `p = 2` with 2 among the
+  bases the hypotheses fail;
+* quantitative results on S-unit equations bound the *number* of
+  non-degenerate solutions, **not their size**, are ineffective beyond two
+  variables, and explicit lower bounds for that count forbid any bound uniform
+  in the number of variables;
+* the p-adic Subspace Theorem applies formally and has the right shape, but is
+  ineffective, with subspace count and height threshold depending on the
+  dimension — here `N+1`.
+
+Its conclusion: *"the number of additive terms grows with N, while the
+available theorems are quantified 'for each fixed dimension' with constants
+that provably blow up."*
+
+Two consequences for this report. First, **the obvious alternative route to
+3.1 is closed**: one cannot attack the density by writing a single
+prefix-level S-unit equation covering many waves at once. §12.1 makes the
+reason explicit, and discusses the present paper by name — Verger-Gaugry's
+*"equation has three terms because it is attached to one wave rather than to
+the whole prefix, which is exactly the dimension restriction the available
+theorems need, and exactly what `B_N(D,χ)` does not satisfy."* That is why
+every S-unit step in this entry is per-wave. Second, the limitation §12.1
+identifies in the S-unit literature — bounds on the *number* of solutions
+rather than their size — is not an objection to the occupation corollary of
+the 3.2 note, which needs only a count: it counts distinct solutions and
+converts that into a bound on `H`. The two uses differ, and §12.1's audit does
+not touch this one.
+
+Relatedly, §9.6 of the same revision (with Remark 6.2) records that
+single-window lifetime and occupation are different functionals, witnessed by
+one seed. `H(X)` here is an occupation-type functional, so no lifetime bound
+may be substituted for it.
