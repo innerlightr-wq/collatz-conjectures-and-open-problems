@@ -201,6 +201,51 @@ fies the whole wave. The corollary above makes that gap precise rather than
 closing it: under `δ = 0` the filter really does delete almost all of them,
 for every fixed `C`.
 
+## The aligned two-block family (a specialization)
+
+Added 20 Nov 2026; proved in [`corollary.pdf`](corollary.pdf), §5. The
+two-block note (De Jesús, *Least Realizers and Occupation in an Aligned
+Two-Block Collatz Family*, [doi:10.5281/zenodo.24384828](https://doi.org/10.5281/zenodo.24384828))
+studies the blocks `A = 111100` and `B = 111010` of the shortcut map, read
+chronologically; by its Lemma 1.1 they occur exactly on `15` and `7 mod 64`,
+where six steps act as `F_A(x) = (81x+65)/64` and `F_B(x) = (81x+73)/64`, and
+by its Lemma 1.3 the realizers of a fixed `q`-letter word form one class
+modulo `64^q`. **Whether any positive integer follows the family forever is
+open in that note**; what follows is conditional on one such seed.
+
+Fix such a seed. Both block maps have multiplier `ρ = 81/64 > 1` and positive
+additive terms, so the boundaries exceed `ρ^q x_0` and the orbit is
+**divergent** — which is what lets the general corollary apply. Both words end
+in `0`, so every block ends on an even state and no wave straddles two blocks:
+each block holds exactly one wave, of height `4` (`A`, no ripple) or `3` (`B`,
+plus one ripple), and every ascending edge is internal to a wave. Hence, with
+`N = 4q` odd states in the first `q` blocks and `n_A` of them `A` blocks,
+
+> `K_N = 2q + n_A ∈ [N/2, 3N/4]`, and `2V_q(C) ≤ L_N ≤ 3V_q(C)`,
+
+where `V_q(C)` counts the waves with `I_j ≤ X_N`. With `C = 1` and
+`b = (log(9/2)/24)^{1/3} = 0.3972095190003476…` from Remark 7:
+
+| exact bound | decimal | denominator |
+|---|---|---|
+| `liminf (K_N − L_N)/(N−1) ≥ 1/2 − b` | `0.1027904809996524…` ≥ **10.27%** | all `N−1` odd-to-odd transitions |
+| `liminf (q − V_q(1))/q ≥ 1 − 2b` | `0.2055809619993048…` ≥ **20.55%** | the `q` complete waves (= blocks) |
+
+Both hold with **no hypothesis on the prime density**. If in addition the orbit
+has density `δ = 0`, the general corollary gives `L_N = o(N)` for every fixed
+`C`, hence `liminf (K_N − L_N)/(N−1) ≥ 1/2` — at least **half** of all
+transitions are ascending inside above-cutoff waves — and `V_q(C) = o(q)`: a
+proportion tending to one of the **waves themselves** generates a prime above
+the cutoff. As always a single prime may recur in many waves, and may sit at
+any position of a wave.
+
+**The remaining estimate, in this family.** If for some fixed `C, η > 0` there
+are infinitely many `q` with `V_q(C) ≥ ηq`, then `L_{4q}/(4q) ≥ η/2` there, so
+the quantitative corollary gives `δ ≥ (3κ/2C)(η/2)^{3/2} > 0`. Proving that
+for *every* positive integer following the aligned family forever would settle
+Conjecture 3.1 within this family. It is a statement about one fixed seed, and
+the next control says why finite-word evidence cannot supply it.
+
 ## Controls that any proposed argument must survive
 
 **The many-seed CRT family (single-orbit requirement).** For primes `p > 3`
@@ -214,6 +259,20 @@ Infinitely many generated primes, density 0. These are **many seeds, not one
 orbit**, so it is not a counterexample; it is the reason every step above is
 stated for a fixed orbit, and the reason no argument that treats waves
 individually can succeed.
+
+**The changing-seed control (two-block family).** A prescribed nonempty word
+`w ∈ {A,B}^q` fixes its realizers to the single class `r_w mod 64^q`
+(two-block note, Lemma 1.3). Let `p > 3` be prime. Since `gcd(p, 64^q) = 1`,
+CRT gives positive integers `x ≡ r_w (mod 64^q)` with `3x + 1 ≡ 0 (mod p)`;
+such an `x` realizes `w`, and `p` divides the second state `(3x+1)/2` of its
+first wave, so `p ∈ Prm(μ_1)` and `I_1 ≥ p`. **Quantifier:** *for every `X`
+there exists a realizer of this one fixed word whose first wave lies above
+`X`.* The word is fixed and the **seed changes with `p`**; no single seed is
+being improved. So no amount of finite-word combinatorics can bound how often
+a *fixed* seed's waves stay below a moving cutoff — the frequency estimate
+`V_q(C) ≥ ηq` is a statement about one orbit and needs a different argument.
+Checked for `w = AB` (class `207 mod 4096`) at `p = 101, 1009, 10007,
+1000003, 100000007` in `verification/scripts/twoblock.py`.
 
 **The smooth-pair census is not an obstruction.** An earlier draft of this
 work inferred from truncated counts that `log₂F(X)/π(X) → 0`, and read that as

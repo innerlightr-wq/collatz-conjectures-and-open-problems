@@ -21,7 +21,11 @@ steps — sit in waves generating a prime larger than `C(log N)^{3/2}`. Without
 any hypothesis on the density, at least 1.78% of all transitions of any
 divergent orbit must be ascending steps in waves generating a prime above
 `(log N)^{3/2}`
-([corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf), 6 pp).
+([corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf), 8 pp).
+For a seed that follows the aligned two-block family `A = 111100`,
+`B = 111010` forever — whether one exists is open — the same corollary gives
+10.27% of all transitions and 20.55% of all waves above the cutoff, again with
+no hypothesis on the density.
 
 Conjecture 3.2 was settled in prior work: the first-step argument in the
 paragraphs immediately following Corollary 6 (equation (33)) of

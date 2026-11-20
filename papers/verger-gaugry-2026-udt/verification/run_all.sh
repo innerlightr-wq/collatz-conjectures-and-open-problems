@@ -6,7 +6,7 @@ set -u
 cd "$(dirname "$0")/scripts"
 mkdir -p ../logs
 fail=0
-for cmd in "waves.py" "selection.py" "smoothpairs.py 10000000"; do
+for cmd in "waves.py" "selection.py" "twoblock.py" "smoothpairs.py 10000000"; do
     name=$(echo "$cmd" | cut -d' ' -f1 | sed 's/\.py//')
     echo "=== $cmd"
     if python3 $cmd > "../logs/$name.log" 2>&1; then

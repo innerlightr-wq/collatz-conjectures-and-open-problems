@@ -6,6 +6,7 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}[lemma]{Theorem}
 \newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}[lemma]{Remark}
 \newtheorem{example}[lemma]{Example}
@@ -329,6 +330,208 @@ Corollary~\ref{cor:main}(i) --- and in any case every computable orbit reaches
 $1$, so no divergent orbit is available.
 \end{example}
 
+\section{Specialization: the aligned two-block family}
+\label{sec:twoblock}
+
+In \cite{DJ} the map $T$ of \S1 is iterated in blocks of six steps, recording
+the parity of the state \emph{before} each step. Two aligned blocks are
+singled out,
+\[
+A=111100,\qquad B=111010,
+\]
+read chronologically. By \cite[Lem.~1.1]{DJ} the word $A$ occurs exactly on
+$15\bmod 64$ and $B$ exactly on $7\bmod64$, where six steps of $T$ act as
+\[
+F_A(x)=\frac{81x+65}{64}\ \ (x\equiv15),\qquad
+F_B(x)=\frac{81x+73}{64}\ \ (x\equiv7),
+\]
+with $\rho=81/64$. Say that a positive integer \emph{follows the family
+forever} if every boundary $x_0=x$, $x_{j+1}=F_{w_j}(x_j)$ is defined, i.e.\
+lies in the class its letter prescribes. Completing one block says nothing
+about starting the next: the boundary $20=F_A(15)$ and $10=F_B(7)$ are even,
+and only the classes $15,7\bmod64$ continue \cite[\S1.1]{DJ}; the realizers of
+a fixed word of length $q$ form exactly one class modulo $64^{q}$
+\cite[Lem.~1.3]{DJ}. \textbf{Whether any positive integer follows the family
+forever is open} \cite{DJ}; everything below is conditional on one such seed
+being fixed.
+
+\begin{lemma}[block structure]\label{lem:blocks}
+Let $x$ follow the family forever, with blocks $w_0w_1w_2\ldots$. Then
+\begin{enumerate}
+\item[(i)] each block contains exactly four odd states, so the first $q$
+blocks contain $N=4q$ odd states;
+\item[(ii)] the first state of each block is a local minimum; each block
+contains exactly one wave, which ends inside that block, so no wave straddles
+two blocks. An $A$ block carries a wave of height $4$ and no ripple; a $B$
+block carries a wave of height $3$ and one ripple. The waves of the orbit are
+in bijection with its blocks;
+\item[(iii)] the orbit is divergent, hence a trajectory to which
+Corollary~\ref{cor:main} and Remark~\ref{rem:uncond} apply.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each of $A,B$ has four ones, and the ones are the odd states.
+
+(ii) Both words end in $0$, so the last state of every block is even; the first
+state of the next block is odd and therefore reached by halving, so it is a
+local minimum (\S1). On $x\equiv15\bmod64$ we have $x+1\equiv16\bmod64$ and
+$v_2(x+1)=4$; on $x\equiv7\bmod64$, $x+1\equiv8\bmod64$ and $v_2(x+1)=3$. By
+the dictionary of \S1 the height of the wave at the block's minimum is exactly
+that valuation. For $A=111100$ the states are odd, odd, odd, odd, even, even,
+so the wave $(\mu,T\mu,T^2\mu,T^3\mu,T^4\mu)$ of height $4$ occupies positions
+$0$--$4$ of the block and the remaining state is even: no further local
+minimum, hence no ripple. For $B=111010$ the states are odd, odd, odd, even,
+odd, even: the wave of height $3$ occupies positions $0$--$3$; position $4$ is
+odd with an even predecessor, hence a local minimum, and its successor at
+position $5$ is even, so it begins a ripple. In both cases every state after
+the block's wave and ripple is even, so these are all the local minima.
+
+(iii) $F_A$ and $F_B$ both have multiplier $\rho=81/64>1$ and positive
+additive term ($65$, $73$), so $x_{j+1}>\rho\,x_j$ and $x_q>\rho^{q}x_0$ for
+every $q$. The boundaries are unbounded, so the orbit is neither finite nor
+eventually periodic: it is divergent.
+\end{proof}
+
+\begin{proposition}[the counts in this family]\label{prop:counts}
+Let $x$ follow the family forever. Among its first $q$ blocks let $n_A$ be the
+number of $A$ blocks, and put $N=4q$. Then
+\begin{enumerate}
+\item[(i)] every ascending edge is internal to a wave, a wave of height $k$
+carrying exactly $k-1$ of them, and
+\[
+K_N=2q+n_A\in[\,N/2,\ 3N/4\,];
+\]
+\item[(ii)] for any cutoff $X>0$, if $V$ counts the waves among those $q$ with
+$I_j\le X$ and $L$ counts their ascending edges, then
+\[
+2V\ \le\ L\ \le\ 3V ;
+\]
+in particular $L_N=L$ for $X=X_N$, so $2V_q(C)\le L_N\le3V_q(C)$ where
+$V_q(C)$ is this count at the moving cutoff $X_{4q}=C(\log 4q)^{3/2}$;
+\item[(iii)] for an arbitrary prefix length $N'=4q+r$ with $0\le r<4$,
+$|K_{N'}-K_{4q}|\le3$ and $|L_{N'}-L_{4q}|\le3$: passing from block endpoints
+to arbitrary prefixes changes the counts by $O(1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By the dictionary of \S1 the ascending edges are exactly those interior to
+a wave, $k-1$ per wave of height $k$, and by Lemma~\ref{lem:blocks}(ii) the
+waves are one per block, of height $4$ on $A$ and $3$ on $B$. Hence the edges
+with source among the $N$ odd states number $3n_A+2(q-n_A)=2q+n_A$. No
+ascending edge leaves the last odd state of a block --- in an $A$ block that
+state is $T^{3}(\mu)$, the last wave entry, with $v_2(T^{3}(\mu)+1)=1$; in a
+$B$ block it is the ripple-minimum, whose successor is even --- so restricting
+to the edges with $i<N-1$ changes nothing and $K_N=2q+n_A$. Finally
+$0\le n_A\le q$ gives $2q\le K_N\le3q$, i.e.\ $N/2\le K_N\le 3N/4$.
+
+(ii) Each qualifying wave contributes $k-1\in\{2,3\}$ ascending edges, and
+every ascending edge counted by $L$ lies in exactly one wave. All $q$ waves
+lie inside the prefix of $N=4q$ odd states, so at $X=X_N$ this count is
+precisely the $L_N$ of \eqref{eq:LN}.
+
+(iii) A partial block contributes at most three further odd states and hence
+at most three further ascending edges; $K$ and $L$ are nondecreasing in the
+prefix length.
+\end{proof}
+
+\begin{corollary}[two unconditional percentages in the aligned family]
+\label{cor:twoblock}
+Let $x$ follow the family forever and put
+$b=(\log(9/2)/24)^{1/3}=0.3972095190003476\ldots$, as in
+Remark~\ref{rem:uncond}. Take $C=1$, so $X_N=(\log N)^{3/2}$. Then, with no
+hypothesis on the prime density,
+\begin{align}
+\liminf_{N\to\infty}\frac{K_N-L_N}{N-1}
+&\ \ge\ \tfrac12-b\ =\ 0.1027904809996524\ldots\ \ge\ 0.1027,
+\label{eq:tb1}\\[2pt]
+\liminf_{q\to\infty}\frac{q-V_q(1)}{q}
+&\ \ge\ 1-2b\ =\ 0.2055809619993048\ldots\ \ge\ 0.2055.
+\label{eq:tb2}
+\end{align}
+The denominator in \eqref{eq:tb1} is the number $N-1$ of \emph{all}
+odd-to-odd transitions of the prefix; the denominator in \eqref{eq:tb2} is the
+number $q$ of \emph{complete waves}, equivalently of blocks. So at least
+$10.27\%$ of all transitions are ascending transitions inside waves that
+generate a prime above $(\log N)^{3/2}$, and at least $20.55\%$ of the waves
+themselves generate such a prime.
+\end{corollary}
+
+\begin{proof}
+The orbit is divergent by Lemma~\ref{lem:blocks}(iii), so
+Remark~\ref{rem:uncond} applies and $\limsup_N L_N/N\le a_1\le b$ at $C=1$.
+By Proposition~\ref{prop:counts}(i) and (iii), $K_N\ge 2\lfloor N/4\rfloor\ge
+N/2-2$ for every $N$, so $\liminf K_N/(N-1)\ge1/2$. Since
+$\liminf(\alpha_N-\beta_N)\ge\liminf\alpha_N-\limsup\beta_N$ and
+$\limsup L_N/(N-1)=\limsup L_N/N$, this gives \eqref{eq:tb1}. For
+\eqref{eq:tb2}, Proposition~\ref{prop:counts}(ii) gives $2V_q(1)\le L_{4q}$,
+so
+\[
+\limsup_{q\to\infty}\frac{V_q(1)}{q}
+\ \le\ \limsup_{q\to\infty}\frac{L_{4q}}{2q}
+\ =\ 2\limsup_{q\to\infty}\frac{L_{4q}}{4q}\ \le\ 2b\ =\
+0.7944190380006952\ldots<1 ,
+\]
+and $\liminf(q-V_q(1))/q=1-\limsup V_q(1)/q$.
+\end{proof}
+
+\begin{corollary}[if the density is zero]\label{cor:tbzero}
+Let $x$ follow the family forever and suppose in addition that its density
+\eqref{eq:301} is $\delta=0$ --- that is, that it is a counterexample to
+\cite[Conj.~3.1]{VG} of aligned type. Then for every fixed $C>0$,
+\[
+\liminf_{N\to\infty}\frac{K_N-L_N}{N-1}\ \ge\ \tfrac12,
+\qquad V_q(C)=o(q).
+\]
+At least half of all odd-to-odd transitions, in the lower limit, are ascending
+transitions inside waves that generate a prime above $C(\log N)^{3/2}$; and a
+proportion tending to one of the \emph{waves themselves} generates such a
+prime.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:main}(i) gives $L_N=o(N)$ for every fixed $C$, and
+$K_N\ge N/2-2$; so $\liminf(K_N-L_N)/(N-1)\ge1/2$. By
+Proposition~\ref{prop:counts}(ii), $V_q(C)\le L_{4q}/2=o(q)$.
+\end{proof}
+
+\begin{remark}[what the aligned statements count, and what is still missing]
+\label{rem:tbmissing}
+As in Remark~\ref{rem:counts}, $K_N-L_N$ and $q-V_q(C)$ count transitions and
+waves, not primes: one prime above the cutoff may be generated by many
+different waves, and it may sit at any position of its wave --- in $\mu+1$, in
+an intermediate odd state, or in the terminal even state --- all of which are
+counted in $\Prm(\mu)$ by \eqref{eq:prm}. The example of \S4, the wave
+$7\to11\to17\to26$ with $I=17$, is precisely the wave of the $B$ block
+starting at $7$, whose ripple is then $(13,20)$.
+
+What would settle Conjecture 3.1 inside this family is the opposite,
+\emph{frequency}, estimate. Suppose that for some fixed $C>0$ and $\eta>0$
+there are infinitely many $q$ with $V_q(C)\ge\eta q$. Then
+Proposition~\ref{prop:counts}(ii) gives $L_{4q}\ge2V_q(C)\ge2\eta q=
+(\eta/2)\cdot4q$ at those $q$, so $a_C\ge\eta/2$ and
+Theorem~\ref{thm:quant} yields
+\[
+\delta\ \ge\ \frac{3\kappa}{2C}\Bigl(\frac{\eta}{2}\Bigr)^{3/2}\ >\ 0 .
+\]
+Proving such an estimate for \emph{every} positive integer that follows the
+aligned family forever would therefore show that no aligned divergent orbit
+has density zero: Conjecture 3.1 would hold within this family. The estimate
+is for one fixed seed, and that is exactly what is not available --- see the
+changing-seed control in the progress report, which shows that the finite-word
+combinatorics of the family cannot supply it.
+\end{remark}
+
+\paragraph{Verification.} Lemma~\ref{lem:blocks} and
+Proposition~\ref{prop:counts} were checked by exact replay, every short word
+through the raw shortcut map and independently through the two block maps
+($A$, $B$, $AA$, $AB$, $BA$, $BB$, with least realizers $15$, $7$, $719$,
+$207$, $3399$, $2887$), comparing block counts, wave counts, heights, ripples
+and ascending counts; cutoffs were tested below, at and above a wave maximum;
+and the changing-seed control was run for five primes. See
+\texttt{verification/scripts/twoblock.py}, 2588 assertions, exit 0.
+
 \section{The remaining sufficient condition}
 
 Corollary~\ref{cor:main} is the contrapositive half of a route to Conjecture
@@ -358,6 +561,9 @@ survive the whole-wave filter $I(i)\le X_N$, since one large prime anywhere in
 a wave disqualifies all of its edges at once (Remark~\ref{rem:counts}).
 
 \begin{thebibliography}{9}
+\bibitem{DJ} E. De Jes\'us, \emph{Least Realizers and Occupation in an
+Aligned Two-Block Collatz Family}, technical note, 20 November 2026,
+\textsc{doi:}\,10.5281/zenodo.24384828. Lemmas 1.1 and 1.3, and \S1.1.
 \bibitem{HW} G.~H. Hardy and E.~M. Wright, \emph{An Introduction to the Theory
 of Numbers}, 6th ed., Oxford University Press, 2008; the prime number theorem,
 $\pi(x)\sim x/\log x$.

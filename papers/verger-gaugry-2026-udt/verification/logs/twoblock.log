@@ -1,0 +1,81 @@
+The aligned two-block family A = 111100, B = 111010, read as waves.
+
+FINITE OBSERVATION ONLY.  Every seed replayed here completes finitely many
+aligned blocks and then leaves the family (no infinite aligned orbit is known
+to exist -- that is open in the two-block note, doi:10.5281/zenodo.24384828).
+The runs below validate definitions, indexing and the counting identities of
+conjecture-3.1/corollary.pdf, Section 5.  They are not evidence about a
+hypothetical infinite aligned orbit.
+
+Conventions.  T is the Collatz shortcut (half-step) map; a block is six steps
+of T, its word is the parity of the state BEFORE each step, read
+chronologically.  Waves, ripples, heights and Prm follow Verger-Gaugry, §1
+(arXiv:2611.14569v1).  Block maps (two-block note, Lemma 1.1):
+    F_A(x) = (81x+65)/64  on x = 15 mod 64,
+    F_B(x) = (81x+73)/64  on x =  7 mod 64.
+
+LEMMA 1.1 (two-block note): the two words, their classes mod 64,
+and F_A, F_B, replayed on the raw shortcut map.
+
+SHORT WORDS, raw map vs the two block maps:
+  A    r_w=15         odd=4   waves=1  ripples=0  K_N=3   I_j=[53]
+  B    r_w=7          odd=4   waves=1  ripples=1  K_N=2   I_j=[17]
+  AA   r_w=719        odd=8   waves=2  ripples=0  K_N=6   I_j=[1619, 1367]
+  AB   r_w=207        odd=8   waves=2  ripples=1  K_N=5   I_j=[701, 593]
+  BA   r_w=3399       odd=8   waves=2  ripples=1  K_N=5   I_j=[7649, 1291]
+  BB   r_w=2887       odd=8   waves=2  ripples=2  K_N=4   I_j=[443, 5483]
+
+THE PUBLISHED EXAMPLE 7 -> 11 -> 17 -> 26, then the ripple at 13
+  wave (7,11,17,26), Prm = {2,3,11,13,17}, I = 17; ripple (13,20)
+
+CUTOFFS ON BOTH SIDES OF A WAVE MAXIMUM, AND AT EQUALITY
+  X=16  V=0 L=0
+  X=17  V=1 L=2
+  X=18  V=1 L=2
+
+2V <= L <= 3V AND K_N = 2q + n_A, over many cutoffs
+  word  X      V     L     2V    3V   
+  AA    1      0     0     0     0    
+  AA    1366   0     0     0     0    
+  AA    1367   1     3     2     3    
+  AA    1619   2     6     4     6    
+  AA    1620   2     6     4     6    
+  AA    1000000000 2     6     4     6    
+  AB    1      0     0     0     0    
+  AB    592    0     0     0     0    
+  AB    593    1     2     2     3    
+  AB    701    2     5     4     6    
+  AB    702    2     5     4     6    
+  AB    1000000000 2     5     4     6    
+  BA    1      0     0     0     0    
+  BA    1290   0     0     0     0    
+  BA    1291   1     3     2     3    
+  BA    7649   2     5     4     6    
+  BA    7650   2     5     4     6    
+  BA    1000000000 2     5     4     6    
+  BB    1      0     0     0     0    
+  BB    442    0     0     0     0    
+  BB    443    1     2     2     3    
+  BB    5483   2     4     4     6    
+  BB    5484   2     4     4     6    
+  BB    1000000000 2     4     4     6    
+
+CHANGING-SEED CONTROL (why finite words say nothing about one
+fixed seed): a prescribed word fixes the seed only modulo 64^q, so
+CRT can put an arbitrarily large prime p in the FIRST wave.  The
+SEED CHANGES WITH p; for one fixed seed this says nothing.
+  word AB, class 207 mod 4096:
+    p=101        x=196815                     I_1=664253
+    p=1009       x=2695375                    I_1=1212919
+    p=10007      x=18579663                   I_1=3215711
+    p=1000003    x=1363337423                 I_1=1000003
+    p=100000007  x=176066678991               I_1=11728125821
+  Quantifier: for every X there EXISTS a realizer of this one word
+  whose first wave is above X.  No single seed is being improved;
+  the seed is chosen after X.  The fixed-seed frequency estimate
+  therefore needs an argument that is not finite-word combinatorics.
+
+2588/2588 checks passed
+FINITE OBSERVATION: all seeds above leave the aligned family after
+finitely many blocks; existence of an infinite aligned positive
+orbit is OPEN (two-block note, doi:10.5281/zenodo.24384828).
