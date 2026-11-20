@@ -1,0 +1,20 @@
+#!/bin/bash
+# Reproduce every computation behind this entry, from a clean checkout.
+#   bash papers/verger-gaugry-2026-udt/verification/run_all.sh
+# Python 3, standard library only; no network.  About 5 minutes.
+set -u
+cd "$(dirname "$0")/scripts"
+mkdir -p ../logs
+fail=0
+for cmd in "waves.py" "selection.py" "smoothpairs.py 10000000"; do
+    name=$(echo "$cmd" | cut -d' ' -f1 | sed 's/\.py//')
+    echo "=== $cmd"
+    if python3 $cmd > "../logs/$name.log" 2>&1; then
+        tail -1 "../logs/$name.log"
+    else
+        echo "FAILED (exit $?) -- see ../logs/$name.log"; fail=1
+    fi
+done
+echo
+echo "logs written to papers/verger-gaugry-2026-udt/verification/logs/"
+exit $fail

@@ -1,0 +1,24 @@
+REGRESSION CHECK (A002072): 11859210 = 2*3^4*5*11^4 and 11859211 = 7*13*19^4
+  both 19-smooth, and 11859210 > 10^7, so every 10^7-truncated count at
+  X = 19 is short by exactly this pair: 166 observed, F(19) = 167.
+
+TRUNCATED counts of pairs (n, n+1) both X-smooth, n <= 10000000
+X     pi(X)  truncated      F(X)       status
+2     1      1              1          complete at this cutoff
+3     2      4              4          complete at this cutoff
+5     3      10             10         complete at this cutoff
+7     4      23             23         complete at this cutoff
+11    5      40             40         complete at this cutoff
+13    6      68             68         complete at this cutoff
+17    7      108            108        complete at this cutoff
+19    8      166            167        TRUNCATED: short of F(X) by 1
+23    9      240            -          LOWER BOUND ONLY (F(X) not tabulated here)
+29    10     340            -          LOWER BOUND ONLY (F(X) not tabulated here)
+31    11     469            -          LOWER BOUND ONLY (F(X) not tabulated here)
+37    12     632            -          LOWER BOUND ONLY (F(X) not tabulated here)
+
+Note: F(X) grows faster than any fixed power of X.  For each
+A > 1, positive lower density of simultaneous n^(1/A)-smooth
+neighbours gives F(X) >= c_A X^A for large X (Hildebrand;
+Balog-Ruzsa; see Balog-Wooley p.268, doi:10.1017/S1446788700001750).
+So H(X) <= F(X) is a very weak constraint on a single orbit.

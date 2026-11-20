@@ -1,0 +1,61 @@
+
+==========================================================================
+1. the paper's definitions and Theorem 1.2(ii)
+==========================================================================
+    height k = v_2(mu+1), T^r(mu)+1 = 3^r(mu+1)/2^r and (1.0.4)
+    verified for every admissible mu < 4000.
+    the paper's example (trajectory of 19) reproduced exactly.
+    and the trajectory of 17 has no wave, as the paper states.
+
+==========================================================================
+2. the consecutive-smooth pair at the first step of every wave
+==========================================================================
+  z = T(mu) = (3mu+1)/2 and z+1 = 3(mu+1)/2, so every prime of z
+  lies in Prm(mu) (it is the s=1 entry) and every prime of z+1 lies
+  in {2,3} u primes(mu+1) c {2} u Prm(mu).
+    76 waves from ten trajectories: both members of (z, z+1) are
+    S-smooth, and mu = (2z-1)/3 inverts the map uniquely.
+
+==========================================================================
+3. every position of a wave gives such a pair (the occupation step)
+==========================================================================
+    278 wave positions, including every terminal even state:
+    (t, t+1) is a consecutive S-smooth pair at all of them.
+  Distinctness: on a divergent trajectory no state repeats, so the
+  H positions of any finite collection of waves are distinct, and
+  t -> (t, t+1) is injective.  Checked on one long finite segment:
+    the 34 wave positions on the trajectory of 27 are distinct.
+
+==========================================================================
+4. no waves eventually forces convergence (so waves are infinite)
+==========================================================================
+  If every local minimum from some point on is a ripple-minimum,
+  each odd x has v_2(x+1)=1, so T(x) is even and T^2(x)=(3x+1)/4<x
+  for x>1: the odd iterates strictly decrease.  Check:
+    verified for every x = 1 mod 4 below 4000.
+
+==========================================================================
+5. the many-seed control: height-two waves with a prescribed prime
+==========================================================================
+  For p > 3 pick mu with mu = 3 mod 8 and 3mu+1 = 0 mod p, 0<mu<8p.
+  p          mu           height max entry  p in Prm?
+  5          3            2      8          True
+  7          51           2      116        True
+  11         51           2      116        True
+  13         43           2      98         True
+  17         11           2      26         True
+  31         227          2      512        True
+    all 13 constructions give genuine height-two waves with p
+    generated and every entry O(p).
+  Visible support under the cutoff I_j = max Prm(mu_j) <= X, taking
+  p_i the i-th prime above 2^i:
+    X            #waves     |U(X)|       (log2 X)^2     pi(X)
+    1000         8          20           99.3           168
+    10000        12         31           176.6          1229
+    100000       13         34           275.9          9592
+    1000000      14         37           397.3          78498
+    |U(X)| stays O((log X)^2) while pi(X) grows like X/log X, so the
+    density of this many-seed family is 0 although it generates
+    infinitely many primes.
+
+9985/9985 checks passed

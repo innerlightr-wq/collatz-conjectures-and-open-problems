@@ -1,0 +1,6 @@
+*.aux
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+__pycache__/

@@ -1,0 +1,35 @@
+The selection A(N,X) of the Conjecture 3.1 attempt, on finite orbits.
+
+FINITE OBSERVATION ONLY.  Every orbit available to a computation is finite
+(it reaches 1), so the numbers printed here illustrate the definitions and
+check the containment lemma; they say nothing about a hypothetical divergent
+orbit.
+
+Dictionary (the two maps are kept distinct):
+  half-step map  T(n) = n/2 (n even), (3n+1)/2 (n odd)   -- the paper's map
+  odd-only map   q -> (3q+1)/2^e,  e = v_2(3q+1)         -- Paper 138's map
+A transition has e = 1 exactly when T(q) is again odd, i.e. exactly when the
+orbit stays inside a wave.  So the successors of exponent-one transitions are
+precisely the states T^s(mu), 1 <= s <= k-1, of a wave of height k.
+
+seed     N      waves    crossing |A(N,X)|   |A|/N     |U(X)|  
+27       110    10       0        24         0.218     35      
+703      170    15       0        37         0.218     61      
+10087    260    19       0        45         0.173     88      
+159487   300    13       0        9          0.030     23      
+
+CONTAINMENT (proved, checked above): every state counted in
+A(N,X) is an entry T^s(mu), 1 <= s <= k-1, of a wave with
+I_j <= X, so its prime factors lie in Prm(mu) and hence in U(X).
+Note the asymmetry the audit must respect: the primes of the
+MINIMUM mu itself need NOT lie in Prm(mu) -- only those of mu+1 do.
+
+WAVE CROSSING THE PREFIX END: a wave whose terminal even state
+would fall at or beyond index N is discarded, not truncated; the
+column above reports how many were dropped (at most one per run in
+practice).  Any finite computation must either discard it or
+extend the prefix, since its Prm set is not yet determined.
+
+115/115 containment checks passed
+FINITE OBSERVATION: these orbits all reach 1; no divergent orbit
+is available to compute with.
