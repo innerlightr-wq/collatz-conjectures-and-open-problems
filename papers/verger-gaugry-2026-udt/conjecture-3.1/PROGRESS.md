@@ -244,7 +244,8 @@ are infinitely many `q` with `V_q(C) ≥ ηq`, then `L_{4q}/(4q) ≥ η/2` there
 the quantitative corollary gives `δ ≥ (3κ/2C)(η/2)^{3/2} > 0`. Proving that
 for *every* positive integer following the aligned family forever would settle
 Conjecture 3.1 within this family. It is a statement about one fixed seed, and
-the next control says why finite-word evidence cannot supply it.
+the next control says why finite-word evidence cannot supply it: every
+prescribed word has realizers with **no** wave below any prescribed cutoff.
 
 ## Controls that any proposed argument must survive
 
@@ -260,19 +261,40 @@ orbit**, so it is not a counterexample; it is the reason every step above is
 stated for a fixed orbit, and the reason no argument that treats waves
 individually can succeed.
 
-**The changing-seed control (two-block family).** A prescribed nonempty word
-`w ∈ {A,B}^q` fixes its realizers to the single class `r_w mod 64^q`
-(two-block note, Lemma 1.3). Let `p > 3` be prime. Since `gcd(p, 64^q) = 1`,
-CRT gives positive integers `x ≡ r_w (mod 64^q)` with `3x + 1 ≡ 0 (mod p)`;
-such an `x` realizes `w`, and `p` divides the second state `(3x+1)/2` of its
-first wave, so `p ∈ Prm(μ_1)` and `I_1 ≥ p`. **Quantifier:** *for every `X`
-there exists a realizer of this one fixed word whose first wave lies above
-`X`.* The word is fixed and the **seed changes with `p`**; no single seed is
-being improved. So no amount of finite-word combinatorics can bound how often
-a *fixed* seed's waves stay below a moving cutoff — the frequency estimate
-`V_q(C) ≥ ηq` is a statement about one orbit and needs a different argument.
-Checked for `w = AB` (class `207 mod 4096`) at `p = 101, 1009, 10007,
-1000003, 100000007` in `verification/scripts/twoblock.py`.
+**The changing-seed control (two-block family), in its all-waves form.** A
+prescribed nonempty word `w ∈ {A,B}^q` fixes its realizers to the single class
+`r_w mod 64^q` (two-block note, Lemma 1.3), so write them as
+`x = r_w + 64^q t`. Iterating `64x_{j+1} = 81x_j + c_{w_j}` gives the exact
+dependence on `t`:
+
+> `x_j(t) = x_j(0) + 81^j · 64^{q−j} · t`,  `0 ≤ j ≤ q`.
+
+Fix `X > 0` and choose **distinct** primes `p_0, …, p_{q−1} > max(X, 3)`.
+Since `p_j ∤ 3·81^j·64^{q−j}`, the coefficient of `t` is invertible mod `p_j`,
+so `3x_j(t) + 1 ≡ 0 (mod p_j)` fixes one residue of `t` mod `p_j`; CRT meets
+all `q` conditions at once. For such a `t`, `p_j` is odd and divides
+`3x_j + 1 = 2T(x_j)`, hence divides `T(x_j)` — the `s = 1` entry of the wave
+of block `j` — so `p_j ∈ Prm(x_j)` and `I_j ≥ p_j > X` for **every** `j`.
+
+> **However long the prescribed word and however high the cutoff, some positive
+> seed realizes that exact word with `V_q = 0`: not one of its waves lies
+> below the cutoff.**
+
+**Quantifier:** the word is fixed and the **seed is chosen after `X`**. Nothing
+is said about one seed as `q` grows — and that, one fixed seed with a prefix
+growing and a cutoff moving with it, is exactly the open question. So no
+finite-word computation can produce the estimate `V_q(C) ≥ ηq`; the
+combinatorics of the family is compatible with its total failure at every
+fixed length.
+
+Checked in `verification/scripts/twoblock.py` for all 30 words of length
+`≤ 4` (seeds up to `1.8 × 10^15`; membership in `Prm` is certified by
+"`p` prime and `p` divides a wave entry", not by factoring), and in full — with
+`Prm` computed by factorization — on the instance `17158351 = 207 + 4096·4189`,
+which realizes `AB` with `101 | 25737527` in its first wave and
+`103 | 32574059` in its second, so `V_2 = 0` at every cutoff up to `100`. The
+earlier one-wave form of this control (a single large prime in the first wave
+only) is the case `q = 1` of the same construction.
 
 **The smooth-pair census is not an obstruction.** An earlier draft of this
 work inferred from truncated counts that `log₂F(X)/π(X) → 0`, and read that as

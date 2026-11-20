@@ -16,6 +16,7 @@ chronologically.  Waves, ripples, heights and Prm follow Verger-Gaugry, §1
     F_B(x) = (81x+73)/64  on x =  7 mod 64.
 """
 import sys
+from itertools import product
 
 OK, BAD = 0, []
 
@@ -35,6 +36,17 @@ def v2(n):
     while n % 2 == 0:
         n //= 2; v += 1
     return v
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
 
 
 def primes_of(n):
@@ -164,6 +176,27 @@ def replay(word, x):
     for L in word:
         s = block_map(L, s); bnd.append(s)
     return seq, bnd
+
+
+def crt_all_waves(word, primes):
+    """Least positive realizer of `word` for which, for every block j, the
+    prime primes[j] divides 3 x_j + 1 -- hence divides the s = 1 entry of the
+    wave of block j.  Uses x_j(t) = x_j(0) + 81^j 64^(q-j) t and CRT in t."""
+    q = len(word)
+    assert len(primes) == q and len(set(primes)) == q
+    m = 64 ** q
+    r = r_w_formula(word)
+    base = replay(word, r)[1]              # the boundaries at t = 0
+    res, mod = 0, 1
+    for j, p in enumerate(primes):
+        a = (3 * 81 ** j * 64 ** (q - j)) % p     # coefficient of t
+        assert a % p != 0, "coefficient of t must be invertible mod p"
+        tj = ((-(3 * base[j] + 1)) * pow(a, -1, p)) % p
+        # merge t = res (mod mod) with t = tj (mod p)
+        k = ((tj - res) * pow(mod, -1, p)) % p
+        res, mod = res + mod * k, mod * p
+    t = res if res > 0 else mod
+    return r + m * t
 
 
 # ------------------------------------------------------------- the identities
@@ -318,6 +351,80 @@ def main():
     print("  whose first wave is above X.  No single seed is being improved;")
     print("  the seed is chosen after X.  The fixed-seed frequency estimate")
     print("  therefore needs an argument that is not finite-word combinatorics.")
+
+    print("\nALL-WAVES CONTROL: a prescribed word has realizers with NO wave")
+    print("below a prescribed cutoff.  x_j(t) = x_j(0) + 81^j 64^(q-j) t, so")
+    print("3x_j(t)+1 = 0 mod p_j fixes t mod p_j; CRT over distinct primes")
+    print("p_0..p_{q-1} > X does all q blocks at once, and p_j divides the")
+    print("s=1 entry of wave j, so I_j >= p_j > X for every j, i.e. V_q = 0.")
+    print("  (Seeds reach 10^15 here, so membership in Prm is certified by")
+    print("   `p prime and p divides a wave entry', not by factoring.)")
+    print("  %-5s %-4s %-18s %-24s %s"
+          % ("word", "X", "primes imposed", "seed", "V_q(X)"))
+    PRIMES = [101, 103, 107, 109]
+    words = sorted((w for q in range(1, 5)
+                    for w in ("".join(u) for u in product("AB", repeat=q))),
+                   key=lambda w: (len(w), w))
+    ck(len(words) == 30, "30 nonempty A/B words up to length four (%d)"
+       % len(words))
+    for word in words:
+        q = len(word)
+        ps = PRIMES[:q]
+        X = min(ps) - 1
+        x = crt_all_waves(word, ps)
+        ck(realizes(x, word), "all-waves %s: seed realizes the word" % word)
+        seq, bnd = replay(word, x)
+        r = r_w_formula(word)
+        t = (x - r) // 64 ** q
+        bnd0 = replay(word, r)[1]
+        for j in range(q + 1):
+            ck(bnd[j] == bnd0[j] + 81 ** j * 64 ** (q - j) * t,
+               "all-waves %s: x_%d(t) = x_%d(0) + 81^%d 64^%d t"
+               % (word, j, j, j, q - j))
+        waves, ripples, inc = waves_and_ripples(seq, 6 * q)
+        ck(inc == 0 and len(waves) == q,
+           "all-waves %s: %d complete waves" % (word, q))
+        excluded = 0
+        for j, pj in enumerate(ps):
+            mu = bnd[j]
+            ck(waves[j][1] == mu, "all-waves %s: wave %d is at x_%d"
+               % (word, j, j))
+            succ = (3 * mu + 1) // 2
+            ck(succ == waves[j][3][1],
+               "all-waves %s: (3x_%d+1)/2 is the s=1 entry of wave %d"
+               % (word, j, j))
+            ck((3 * mu + 1) % pj == 0, "all-waves %s: p_%d | 3x_%d+1"
+               % (word, j, j))
+            ck(is_prime(pj) and succ % pj == 0,
+               "all-waves %s: p_%d is prime and divides that entry, so it"
+               " lies in Prm(x_%d)" % (word, j, j))
+            ck(pj > X, "all-waves %s: p_%d > X, so I_%d > X and wave %d is"
+               " excluded by the cutoff" % (word, j, j, j))
+            excluded += 1
+        ck(excluded == q, "all-waves %s: V_q(X) = 0 -- all %d waves excluded"
+           % (word, q))
+        print("  %-5s %-4d %-18s %-24d %d"
+              % (word, X, ",".join(map(str, ps)), x, q - excluded))
+
+    print("\n  EXACT REGRESSION (full prime sets, small seed): 17158351")
+    x = 17158351
+    ck(x == 207 + 4096 * 4189, "17158351 = 207 + 4096*4189")
+    ck(realizes(x, "AB"), "17158351 realizes AB")
+    seq, bnd = replay("AB", x)
+    ck(bnd == [17158351, 21716039, 27484363],
+       "boundaries 17158351, 21716039, 27484363")
+    waves, _, inc = waves_and_ripples(seq, 12)
+    ck(inc == 0 and len(waves) == 2, "two complete waves")
+    for j, pj, succ in ((0, 101, 25737527), (1, 103, 32574059)):
+        ck(waves[j][3][1] == succ, "wave %d: first successor %d" % (j, succ))
+        ck(succ % pj == 0, "%d divides %d" % (pj, succ))
+        P = Prm(waves[j][1], waves[j][2], waves[j][3])
+        ck(pj in P, "%d lies in the computed Prm of wave %d" % (pj, j))
+        ck(max(P) >= pj, "I_%d >= %d" % (j, pj))
+    ck(cutoff_counts(waves, 100) == (0, 0),
+       "V_2 = 0 at every cutoff up to 100")
+    print("  101 | 25737527 (wave 1), 103 | 32574059 (wave 2);")
+    print("  V_2 = 0 at every cutoff up to 100, with Prm computed in full.")
 
     print("\n%d/%d checks passed" % (OK, OK + len(BAD)))
     print("FINITE OBSERVATION: all seeds above leave the aligned family after")

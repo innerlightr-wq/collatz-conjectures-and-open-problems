@@ -75,7 +75,50 @@ SEED CHANGES WITH p; for one fixed seed this says nothing.
   the seed is chosen after X.  The fixed-seed frequency estimate
   therefore needs an argument that is not finite-word combinatorics.
 
-2588/2588 checks passed
+ALL-WAVES CONTROL: a prescribed word has realizers with NO wave
+below a prescribed cutoff.  x_j(t) = x_j(0) + 81^j 64^(q-j) t, so
+3x_j(t)+1 = 0 mod p_j fixes t mod p_j; CRT over distinct primes
+p_0..p_{q-1} > X does all q blocks at once, and p_j divides the
+s=1 entry of wave j, so I_j >= p_j > X for every j, i.e. V_q = 0.
+  (Seeds reach 10^15 here, so membership in Prm is certified by
+   `p prime and p divides a wave entry', not by factoring.)
+  word  X    primes imposed     seed                     V_q(X)
+  A     100  101                2895                     0
+  B     100  101                5319                     0
+  AA    100  101,103            33137359                 0
+  AB    100  101,103            17158351                 0
+  BA    100  101,103            33475911                 0
+  BB    100  101,103            17496903                 0
+  AAA   100  101,103,107        240740913871             0
+  AAB   100  101,103,107        204266164943             0
+  ABA   100  101,103,107        217331667151             0
+  ABB   100  101,103,107        180856918223             0
+  BAA   100  101,103,107        165874273607             0
+  BAB   100  101,103,107        129399524679             0
+  BBA   100  101,103,107        142465026887             0
+  BBB   100  101,103,107        105990277959             0
+  AAAA  100  101,103,107,109    748118992933583          0
+  AAAB  100  101,103,107,109    1511462538498767         0
+  AABA  100  101,103,107,109    272451792163535          0
+  AABB  100  101,103,107,109    1035795337728719         0
+  ABAA  100  101,103,107,109    1816659828281551         0
+  ABAB  100  101,103,107,109    544420585672911          0
+  ABBA  100  101,103,107,109    1340992627511503         0
+  ABBB  100  101,103,107,109    68753384902863           0
+  BAAA  100  101,103,107,109    1459739427376455         0
+  BAAB  100  101,103,107,109    187500184767815          0
+  BABA  100  101,103,107,109    984072226606407          0
+  BABB  100  101,103,107,109    1747415772171591         0
+  BBAA  100  101,103,107,109    492697474550599          0
+  BBAB  100  101,103,107,109    1256041020115783         0
+  BBBA  100  101,103,107,109    17030273780551           0
+  BBBB  100  101,103,107,109    780373819345735          0
+
+  EXACT REGRESSION (full prime sets, small seed): 17158351
+  101 | 25737527 (wave 1), 103 | 32574059 (wave 2);
+  V_2 = 0 at every cutoff up to 100, with Prm computed in full.
+
+3310/3310 checks passed
 FINITE OBSERVATION: all seeds above leave the aligned family after
 finitely many blocks; existence of an infinite aligned positive
 orbit is OPEN (two-block note, doi:10.5281/zenodo.24384828).

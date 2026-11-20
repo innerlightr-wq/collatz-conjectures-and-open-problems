@@ -410,9 +410,15 @@ $I_j\le X$ and $L$ counts their ascending edges, then
 in particular $L_N=L$ for $X=X_N$, so $2V_q(C)\le L_N\le3V_q(C)$ where
 $V_q(C)$ is this count at the moving cutoff $X_{4q}=C(\log 4q)^{3/2}$;
 \item[(iii)] for an arbitrary prefix length $N'=4q+r$ with $0\le r<4$,
-$|K_{N'}-K_{4q}|\le3$ and $|L_{N'}-L_{4q}|\le3$: passing from block endpoints
-to arbitrary prefixes changes the counts by $O(1)$.
+$|K_{N'}-K_{4q}|\le3$: passing from block endpoints to arbitrary prefixes
+changes the \emph{unfiltered} ascending count by at most three.
 \end{enumerate}
+No matching interpolation is claimed for $L$, which depends on the cutoff as
+well as on the prefix: enlarging $X_N$ may reclassify earlier waves, and
+nothing here bounds how many. None is needed, because Corollary~\ref{cor:main}
+and Remark~\ref{rem:uncond} are statements about \emph{every} prefix length
+$N$ at its own cutoff $X_N$, so \eqref{eq:tb1} below is read off at each $N$
+directly.
 \end{proposition}
 
 \begin{proof}
@@ -432,8 +438,8 @@ lie inside the prefix of $N=4q$ odd states, so at $X=X_N$ this count is
 precisely the $L_N$ of \eqref{eq:LN}.
 
 (iii) A partial block contributes at most three further odd states and hence
-at most three further ascending edges; $K$ and $L$ are nondecreasing in the
-prefix length.
+at most three further ascending edges, and $K$ is nondecreasing in the prefix
+length.
 \end{proof}
 
 \begin{corollary}[two unconditional percentages in the aligned family]
@@ -518,9 +524,44 @@ Theorem~\ref{thm:quant} yields
 Proving such an estimate for \emph{every} positive integer that follows the
 aligned family forever would therefore show that no aligned divergent orbit
 has density zero: Conjecture 3.1 would hold within this family. The estimate
-is for one fixed seed, and that is exactly what is not available --- see the
-changing-seed control in the progress report, which shows that the finite-word
-combinatorics of the family cannot supply it.
+is for one fixed seed, and that is exactly what is not available: by
+Remark~\ref{rem:allwaves} the finite-word combinatorics of the family cannot
+supply it, since every prescribed word has realizers with no wave at all below
+any prescribed cutoff.
+\end{remark}
+
+\begin{remark}[every wave of a prescribed word can be lifted above the cutoff]
+\label{rem:allwaves}
+The fixed-seed difficulty is not an artefact of the argument: for a
+\emph{fixed} word the frequency can be driven to zero. Let $w\in\{A,B\}^q$ and
+let $X>0$. Write the realizers of $w$ as $x=r_w+64^{q}t$, $t\ge0$
+\cite[Lem.~1.3]{DJ}; induction on $j$ along $64x_{j+1}=81x_j+c_{w_j}$ gives
+\[
+x_j(t)=x_j(0)+81^{\,j}64^{\,q-j}\,t,\qquad 0\le j\le q .
+\]
+Choose distinct primes $p_0,\dots,p_{q-1}>\max(X,3)$. Since
+$p_j\nmid 3\cdot81^{\,j}64^{\,q-j}$, the coefficient of $t$ is invertible and
+the condition $3x_j(t)+1\equiv0\pmod{p_j}$ fixes one residue of $t$ modulo
+$p_j$; the moduli are distinct primes, so the Chinese remainder theorem meets
+all $q$ conditions simultaneously, on a whole arithmetic progression of $t$.
+For such a $t$ each $p_j$ is odd and divides $3x_j+1=2T(x_j)$, hence divides
+$T(x_j)$, the $s=1$ entry of the wave of block $j$
+(Lemma~\ref{lem:blocks}(ii)); so $p_j\in\Prm(x_j)$ by \eqref{eq:prm} and
+$I_j\ge p_j>X$ for \emph{every} $j<q$. Therefore:
+\begin{quote}
+however long the prescribed word and however high the cutoff, some positive
+seed realizes that exact word with $V_q=0$: not one of its waves lies below
+the cutoff.
+\end{quote}
+The quantifier is the whole point. The word is fixed and the \textbf{seed is
+chosen after $X$}; nothing is claimed about one seed as $q$ grows, and that
+--- one fixed seed, a growing prefix, and a cutoff moving with it --- is
+exactly the open question in Remark~\ref{rem:tbmissing}. A concrete instance:
+$17158351=207+4096\cdot4189$ realizes $AB$, with $101$ dividing the first
+successor $25737527$ of its first wave and $103$ dividing the first successor
+$32574059$ of its second, so $I_0,I_1\ge101$ and $V_2=0$ at every cutoff below
+$101$. This strengthens the one-wave version recorded in the progress report,
+which forced a large prime into the first wave only.
 \end{remark}
 
 \paragraph{Verification.} Lemma~\ref{lem:blocks} and
@@ -529,8 +570,10 @@ through the raw shortcut map and independently through the two block maps
 ($A$, $B$, $AA$, $AB$, $BA$, $BB$, with least realizers $15$, $7$, $719$,
 $207$, $3399$, $2887$), comparing block counts, wave counts, heights, ripples
 and ascending counts; cutoffs were tested below, at and above a wave maximum;
-and the changing-seed control was run for five primes. See
-\texttt{verification/scripts/twoblock.py}, 2588 assertions, exit 0.
+and the changing-seed controls of Remark~\ref{rem:allwaves} were run both in
+the one-wave form (five primes) and in the all-waves form (every word up to
+length four, with the regression seed $17158351$). See
+\texttt{verification/scripts/twoblock.py}, exit 0.
 
 \section{The remaining sufficient condition}
 

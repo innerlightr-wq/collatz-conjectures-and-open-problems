@@ -22,7 +22,7 @@ and the terminal even state **is**. The density of a trajectory is
 | Conjecture | Question in plain language | Status | Status date / source | Result | Verification |
 |---|---|---|---|---|---|
 | **3.2** | Can a divergent trajectory generate only finitely many primes from its wave-minima? | **No — proved in prior work; independently rederived here** | 20 Nov 2026 — rStation Paper 138 v1 (13 Nov 2026), paragraphs after Cor. 6 / eq. (33) | [`conjecture-3.2/proof.pdf`](conjecture-3.2/proof.pdf) | [`verification/`](verification/) — `waves.py`, 9985 assertions |
-| **3.1** | Does density zero force the trajectory to be finite or eventually cyclic? | **Open in the sources checked** — with a proved restriction on any counterexample | 20 Nov 2026 — VG (UDT/arXiv v1) poses it; P138 v1 states it does not resolve it | [`conjecture-3.1/PROGRESS.md`](conjecture-3.1/PROGRESS.md), [`conjecture-3.1/corollary.pdf`](conjecture-3.1/corollary.pdf) | [`verification/`](verification/) — `selection.py` 159 + `twoblock.py` 2588 assertions |
+| **3.1** | Does density zero force the trajectory to be finite or eventually cyclic? | **Open in the sources checked** — with a proved restriction on any counterexample | 20 Nov 2026 — VG (UDT/arXiv v1) poses it; P138 v1 states it does not resolve it | [`conjecture-3.1/PROGRESS.md`](conjecture-3.1/PROGRESS.md), [`conjecture-3.1/corollary.pdf`](conjecture-3.1/corollary.pdf) | [`verification/`](verification/) — `selection.py` 159 + `twoblock.py` 3310 assertions |
 
 ## What is whose
 
@@ -41,8 +41,8 @@ and the terminal even state **is**. The density of a trajectory is
   `supp A(N,X) ⊆ U(X)`; both halves of P138's equation (34) on finite
   orbits; the complete generated prime set of the wave `7→11→17→26`; the
   aligned two-block block/wave structure, replayed through the raw shortcut
-  map and independently through both block maps; and the corrected
-  smooth-pair census.
+  map and independently through both block maps; the all-waves CRT control on
+  all 30 words of length ≤ 4; and the corrected smooth-pair census.
 * **This entry contributes:** the Størmer presentation of the 3.2 proof
   written out in full; a self-contained finite occupation bound (weaker than
   P138's — no strengthening is claimed); for 3.1, the proved implication from
@@ -50,7 +50,7 @@ and the terminal even state **is**. The density of a trajectory is
   the many-seed CRT control, the withdrawal of an earlier smooth-pair
   "obstruction" that the literature contradicts, and — new on 20 Nov 2026 —
   the corollary [`conjecture-3.1/corollary.pdf`](conjecture-3.1/corollary.pdf)
-  (8 pp) restricting any counterexample to 3.1 — including the unconditional
+  (9 pp) restricting any counterexample to 3.1 — including the unconditional
   1.78% fraction that needs no hypothesis on the density, and §5, the
   specialization to the aligned two-block family of
   [doi:10.5281/zenodo.24384828](https://doi.org/10.5281/zenodo.24384828)
