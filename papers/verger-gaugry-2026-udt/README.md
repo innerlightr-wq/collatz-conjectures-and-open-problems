@@ -5,7 +5,8 @@
 preprint [arXiv:2611.14569v1](https://arxiv.org/abs/2611.14569v1)
 (checked 20 Nov 2026: **v1 only**). Bibliography: [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md).
 
-**Setting.** The half-step map `T(n) = n/2` (n even), `(3n+1)/2` (n odd). A
+**Setting** (definitions from §1 of the paper, density from §3). The
+half-step map `T(n) = n/2` (n even), `(3n+1)/2` (n odd). A
 *local minimum* is `n` itself or an iterate with `T^(j-1) > T^(j) < T^(j+1)`;
 a *wave of height k ≥ 2* with minimum μ is `(μ, T(μ), …, T^(k)(μ))` with the
 intermediate iterates odd and `T^(k)(μ)` even; a *ripple* is a minimum whose
@@ -21,7 +22,7 @@ and the terminal even state **is**. The density of a trajectory is
 | Conjecture | Question in plain language | Status | Status date / source | Result | Verification |
 |---|---|---|---|---|---|
 | **3.2** | Can a divergent trajectory generate only finitely many primes from its wave-minima? | **No — proved in prior work; independently rederived here** | 20 Nov 2026 — rStation Paper 138 v1 (13 Nov 2026), paragraphs after Cor. 6 / eq. (33) | [`conjecture-3.2/proof.pdf`](conjecture-3.2/proof.pdf) | [`verification/`](verification/) — `waves.py`, 9985 assertions |
-| **3.1** | Does density zero force the trajectory to be finite or eventually cyclic? | **Open in the sources checked** | 20 Nov 2026 — VG (UDT/arXiv v1) poses it; P138 v1 states it does not resolve it | [`conjecture-3.1/PROGRESS.md`](conjecture-3.1/PROGRESS.md) | [`verification/`](verification/) — `selection.py`, 115 assertions |
+| **3.1** | Does density zero force the trajectory to be finite or eventually cyclic? | **Open in the sources checked** — with a proved restriction on any counterexample | 20 Nov 2026 — VG (UDT/arXiv v1) poses it; P138 v1 states it does not resolve it | [`conjecture-3.1/PROGRESS.md`](conjecture-3.1/PROGRESS.md), [`conjecture-3.1/corollary.pdf`](conjecture-3.1/corollary.pdf) | [`verification/`](verification/) — `selection.py`, 159 assertions |
 
 ## What is whose
 
@@ -30,23 +31,34 @@ and the terminal even state **is**. The density of a trajectory is
   uniform height bound*); and **P138** settles Conjecture 3.2 outright, in the
   paragraphs after its Corollary 6, by making both terms of
   `3(μ+1)/2 − (3μ+1)/2 = 1` S-units. P138 also proves the quantitative
-  Corollary 6 and Theorem 2 used in the 3.1 report.
+  Corollary 6 and Theorem 2 used in the 3.1 report, including the
+  ascending-step frequency `K_N ≥ (2−log₂3)(N−1) − O(log N)` of its
+  equation (34).
 * **We independently checked:** the paper's definitions, conjecture numbering
   and the limsup in (3.0.1); the identities `k = v₂(μ+1)` and
   `T^(r)(μ)+1 = 3^r(μ+1)/2^r`; the worked example (trajectory of 19); both
   smoothness claims at every wave position; the containment
-  `supp A(N,X) ⊆ U(X)`; and the corrected smooth-pair census.
+  `supp A(N,X) ⊆ U(X)`; both halves of P138's equation (34) on finite
+  orbits; the complete generated prime set of the wave `7→11→17→26`; and
+  the corrected smooth-pair census.
 * **This entry contributes:** the Størmer presentation of the 3.2 proof
   written out in full; a self-contained finite occupation bound (weaker than
   P138's — no strengthening is claimed); for 3.1, the proved implication from
   the two simultaneous estimates, the statement of the first open inequality,
-  the many-seed CRT control, and the withdrawal of an earlier smooth-pair
-  "obstruction" that the literature contradicts.
+  the many-seed CRT control, the withdrawal of an earlier smooth-pair
+  "obstruction" that the literature contradicts, and — new on 20 Nov 2026 —
+  the corollary [`conjecture-3.1/corollary.pdf`](conjecture-3.1/corollary.pdf)
+  restricting any counterexample to 3.1, deduced from VG's definition
+  together with P138's estimates (no priority claimed), with the
+  mathematical versus prefix-only wave classification separated by an exact
+  regression.
 
 ## Reproducing
 
-From a clean checkout, one command, about five minutes, Python 3 standard
-library only:
+From a clean checkout, one command, Python 3 standard library only. Measured
+here: 20 s wall clock in total (`waves.py` 0.4 s, `selection.py` 0.1 s,
+`smoothpairs.py 10000000` 19 s), peak RSS 393 MiB in the last of these and
+under 51 MiB in the others:
 
 ```bash
 bash papers/verger-gaugry-2026-udt/verification/run_all.sh

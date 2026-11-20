@@ -13,7 +13,12 @@ This repository makes **no claim about the Collatz conjecture itself**.
 | Source | Conjecture | Question in plain language | Status | Status date / source | Result | Verification |
 |---|---|---|---|---|---|---|
 | Verger-Gaugry, *UDT* **21** (2026) 1–9 — [doi](https://doi.org/10.66833/udt-2026-0001), [arXiv v1](https://arxiv.org/abs/2611.14569v1) | **3.2** | Can a divergent trajectory generate only finitely many primes from its wave-minima? | **Proved in prior work; independently rederived here** | 20 Nov 2026 — rStation Paper 138 v1 (13 Nov 2026), paragraphs after Cor. 6 / eq. (33) | [proof](papers/verger-gaugry-2026-udt/conjecture-3.2/proof.pdf) | [scripts + logs](papers/verger-gaugry-2026-udt/verification) |
-| Verger-Gaugry, *UDT* **21** (2026) 1–9 | **3.1** | Does density zero force a trajectory to be finite or to end in a cycle? | **Open in the sources checked** | 20 Nov 2026 — posed in the source; Paper 138 v1 states it does not resolve it | [progress report](papers/verger-gaugry-2026-udt/conjecture-3.1/PROGRESS.md) | [scripts + logs](papers/verger-gaugry-2026-udt/verification) |
+| Verger-Gaugry, *UDT* **21** (2026) 1–9 | **3.1** | Does density zero force a trajectory to be finite or to end in a cycle? | **Open in the sources checked** — with a proved restriction on any counterexample | 20 Nov 2026 — posed in the source; Paper 138 v1 states it does not resolve it | [progress report](papers/verger-gaugry-2026-udt/conjecture-3.1/PROGRESS.md) · [corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf) | [scripts + logs](papers/verger-gaugry-2026-udt/verification) |
+
+A counterexample to 3.1 would have to be a divergent orbit in which, for every
+constant `C`, essentially all ascending steps — and at least 41.5% of all
+steps — sit in waves generating a prime larger than `C(log N)^{3/2}`
+([corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf)).
 
 Paper entry: [`papers/verger-gaugry-2026-udt/`](papers/verger-gaugry-2026-udt/) ·
 Bibliography: [`BIBLIOGRAPHY.md`](papers/verger-gaugry-2026-udt/BIBLIOGRAPHY.md)

@@ -5,6 +5,13 @@ sources: Verger-Gaugry, UDT 21 (2026) 1–9, doi:10.66833/udt-2026-0001 and
 arXiv:2611.14569v1 — only v1 exists; rStation Paper 138 v1, 13 Nov 2026, which
 states explicitly that it "does not resolve the prime-density conjecture").
 
+**New in this revision (20 Nov 2026).** A citable corollary with a full proof
+is now in [`corollary.pdf`](corollary.pdf) (source
+[`corollary.tex`](corollary.tex)): it describes what any counterexample to
+Conjecture 3.1 would have to do. The conjecture itself remains **open in the
+sources checked**; the corollary assumes a divergent orbit of density zero and
+derives restrictions on it. See "The corollary" below.
+
 ## The statement, with the cutoff read carefully
 
 For one trajectory put `I_j = max Prm(μ_j)`, `U(X) = ⋃_{j : I_j ≤ X} Prm(μ_j)`
@@ -75,6 +82,85 @@ divergent orbit would then have positive density, which is the contrapositive
 of Conjecture 3.1. **This implication is proved**; what is missing is (i) and
 (ii) simultaneously.
 
+## The corollary: what a counterexample to 3.1 must do
+
+Proved in [`corollary.pdf`](corollary.pdf). Fix a divergent positive orbit
+`q_0, q_1, …` of the odd-only map, call an edge **ascending** when
+`e_i = v_2(3q_i+1) = 1` (these are exactly the increasing edges, and exactly
+the edges interior to a wave), and let `K_N` count the ascending edges among
+the `N−1` edges with `0 ≤ i < N−1`. Fix `C > 0`, put
+`X_N = C(log N)^{3/2}` and `g(N) = (log N)^{3/2}/log log N`, and let
+
+> `L_N` = the number of ascending edges `i < N−1` whose **complete** containing
+> wave satisfies `I_j = max Prm(μ_j) ≤ X_N`.
+
+The classification is **mathematical**: the wave is identified by the
+partition of the odd states into waves and ripples, and `I_j` is read off its
+full generated prime set even when the wave ends after the observed prefix.
+Every height is finite (`k = v_2(μ+1)`), so `I_j < ∞` always, and the minimum
+of a counted wave always lies inside the prefix — what can fall outside is the
+rest of the wave. A wave is **not** called "above the cutoff" merely because a
+finite computation discarded it at the right-hand boundary.
+
+**Quantitative form (no hypothesis on δ).** With `a_C = limsup_N L_N/N` and
+`κ = 4√6/(3√log(9/2)) = 2.6630496862…`,
+
+> `δ ≥ (3κ/(2C)) · a_C^{3/2}`.
+
+The proof: if `L_N ≥ ηN` along a subsequence, the counted successors are
+`|A_N| ≥ ηN` distinct states of `B_N` whose prime support lies in `U(X_N)`
+(Step 1), so `rank⟨A_N⟩ ≤ |U(X_N)|`; Paper 138's equation (6) forces
+`|U(X_N)| ≥ (κη^{3/2} − o(1)) g(N)`; the prime number theorem gives
+`π(X_N) ~ (2C/3) g(N)`; divide, and let `η ↑ a_C`.
+
+**Consequences when δ = 0** — that is, for any counterexample to Conjecture
+3.1 — for **every** fixed `C > 0`:
+
+1. `L_N = o(N)`;
+2. `liminf K_N/N ≥ δ_* = 2 − log₂3 = 0.4150374992…`
+   (Paper 138, equation (34) in the proof of its Corollary 6: if `K_N` of the
+   `N−1` exponents are `1` the rest are `≥ 2`, so `2(N−1) − K_N ≤ T`, while
+   telescoping gives `T ≤ (N−1)log₂3 + (log q_0 + H_{N−1}/3)/log 2` with
+   `H_n` harmonic, hence `O_{q_0}(log N)`);
+3. `(K_N − L_N)/K_N → 1`: among ascending steps, the proportion whose wave
+   generates a prime `> X_N` tends to `1`;
+4. `liminf (K_N − L_N)/(N−1) ≥ δ_* ≈ 41.5%` of **all** transitions.
+
+**Exactly what this counts.** `K_N − L_N` counts *edges*, not primes: indices
+`i < N−1` with `e_i = 1` whose containing wave generates at least one prime
+above the cutoff. The disqualifying prime may sit anywhere in that wave — in
+`μ+1`, in any entry `T^s(μ)`, or in the terminal even state, possibly beyond
+the prefix — and one prime may disqualify arbitrarily many waves; a single
+wave of height `k` contributes all `k−1` of its ascending edges. Nothing here
+asserts that many *distinct* large primes occur. Statements 3 and 4 are
+limiting: they hold for every sufficiently long prefix, with the threshold
+depending on `q_0`, `C` and the orbit.
+
+**Attribution.** The deduction combines Verger-Gaugry's definition of the
+generated prime set and the density (3.0.1) with Paper 138's Theorem 2 /
+equation (6) and Corollary 6 / equation (34). No priority is claimed for it.
+
+## The two cutoff readings, on one actual wave
+
+The wave `7 → 11 → 17 → 26`: `μ = 7`, `k = v_2(8) = 3`, `11` and `17` odd,
+`26` even, and
+
+> `Prm(7) = primes(8) ∪ primes(11) ∪ primes(17) ∪ primes(26) ∪ {3}
+> = {2, 3, 11, 13, 17}`, so `I = 17`.
+
+Suppose only the odd prefix `(7, 11)` has been observed.
+
+| cutoff | the successor 11 | the complete wave | counted in `L`? | prefix-only verifier |
+|---|---|---|---|---|
+| `X = 13` | `11 ≤ 13`, below the cutoff | `I = 17 > 13` | **no** | wave unfinished, discarded |
+| `X = 17` | `11 ≤ 17` | `I = 17 ≤ 17` | **yes** | wave unfinished, discarded |
+
+Being below the cutoff oneself is not sufficient, and a finite computation
+cannot see the `X = 17` case at all. Both rows are exact regression checks in
+`verification/scripts/selection.py`. The consequence: a prefix-only count is a
+**lower** bound for `L_N`, so no computation here can confirm or refute
+`L_N = o(N)` — and every computable orbit reaches 1 in any case.
+
 ## The first open inequality, in ordinary language
 
 > On a divergent orbit, a fixed positive proportion of the first `N` odd
@@ -90,7 +176,9 @@ successors before the cutoff, at least `δ_*(N−1) − O(log N)` of them with
 whole containing wave be `X`-bounded. Applying it after the selection needs a
 justification that is not available: the `I_j ≤ X` filter can in principle
 delete almost all of them, since one large prime anywhere in a wave disquali-
-fies the whole wave.
+fies the whole wave. The corollary above makes that gap precise rather than
+closing it: under `δ = 0` the filter really does delete almost all of them,
+for every fixed `C`.
 
 ## Controls that any proposed argument must survive
 
@@ -169,7 +257,40 @@ the 3.2 note, which needs only a count: it counts distinct solutions and
 converts that into a bound on `H`. The two uses differ, and §12.1's audit does
 not touch this one.
 
+The scope of this §12.1 discussion is the growing-dimension prefix expression
+`B_N(D,χ)` and nothing else. In particular it has no bearing on the corollary
+proved above, which introduces no S-unit equation at all: its arithmetic input
+is per-wave by construction, and the step from the selection to `|U(X_N)|` is
+linear algebra on prime-valuation vectors plus Paper 138's rank estimate.
+
 Relatedly, §9.6 of the same revision (with Remark 6.2) records that
 single-window lifetime and occupation are different functionals, witnessed by
 one seed. `H(X)` here is an occupation-type functional, so no lifetime bound
 may be substituted for it.
+
+## The remaining sufficient condition
+
+> For every hypothetical divergent orbit, it would suffice to find constants
+> `C > 0` and `η > 0` and infinitely many `N` for which at least `ηN`
+> ascending successors among the first `N` odd states lie in waves all of
+> whose generated primes are at most `C(log N)^{3/2}`.
+
+That single inequality gives `δ ≥ (3κ/(2C))η^{3/2} > 0` by the quantitative
+corollary, so no divergent orbit could have density zero — which is
+Conjecture 3.1.
+
+The condition is a **time-frequency** statement about one orbit: how often, as
+a proportion of its own steps, the orbit sits inside waves that are entirely
+small-prime. The conjecture's own assertion is a **prime-density** statement:
+how much of `π(X)` the generated set `U(X)` fills. These are different kinds of
+quantity, and the corollary is exactly the exchange rate between them — a
+positive time-frequency gives a positive prime-density. The time-frequency side
+is what no available estimate supplies: Paper 138's Corollary 6 delivers the
+ascending steps unconditionally, but nothing bounds from below how many of them
+survive the whole-wave filter, because one large prime anywhere in a wave
+disqualifies all of its edges at once.
+
+So, in one line: **a counterexample to Conjecture 3.1 would have to be a
+divergent orbit in which, for every constant `C`, essentially all ascending
+steps — and at least 41.5% of all steps — sit in waves that generate a prime
+larger than `C(log N)^{3/2}`.**

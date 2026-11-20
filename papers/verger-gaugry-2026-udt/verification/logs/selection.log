@@ -12,11 +12,34 @@ A transition has e = 1 exactly when T(q) is again odd, i.e. exactly when the
 orbit stays inside a wave.  So the successors of exponent-one transitions are
 precisely the states T^s(mu), 1 <= s <= k-1, of a wave of height k.
 
-seed     N      waves    crossing |A(N,X)|   |A|/N     |U(X)|  
-27       110    10       0        24         0.218     35      
-703      170    15       0        37         0.218     61      
-10087    260    19       0        45         0.173     88      
-159487   300    13       0        9          0.030     23      
+TWO CLASSIFICATIONS OF A WAVE AT THE CUTOFF X (see conjecture-3.1/corollary.pdf):
+  mathematical  -- by the COMPLETE generated prime set Prm(mu) of (3.0.1),
+                   including entries that fall after the observed prefix;
+                   this is what L_N in the corollary counts.
+  prefix-only   -- what a finite computation can certify: a wave whose
+                   terminal even state is not yet observed is DISCARDED.
+The prefix-only count is therefore a LOWER bound for the mathematical L_N.
+Example 7 -> 11 -> 17 -> 26 below separates the two readings exactly.
+
+seed     N      waves    crossing |A(N,X)|   |A|/N     |U(X)|   L_math    
+27       110    10       0        24         0.218     35       24        
+703      170    15       0        37         0.218     61       37        
+10087    260    19       0        45         0.173     88       45        
+159487   300    13       0        9          0.030     23       9         
+
+EQUATION (34) OF PAPER 138 / LEMMA 1 (finite observation):
+seed     N_odd  K_N    K_N/(N-1)  delta_*   
+27       42     24     0.5854     0.4150    
+703      63     37     0.5968     0.4150    
+10087    82     45     0.5556     0.4150    
+159487   65     39     0.6094     0.4150    
+27649    30     10     0.3448     0.4150    
+(these orbits all reach 1, so N_odd is capped by the orbit length.
+ Both halves of eq. (34) and the Lemma 1 inequality WITH its
+ O(log N) slack hold in every row -- that is what is asserted.
+ The bare rate K_N/(N-1) need not reach delta_* on a short prefix:
+ the last row, N=30, sits below it at 0.3448.  Lemma 1 is an
+ asymptotic statement and these finite orbits are not instances.)
 
 CONTAINMENT (proved, checked above): every state counted in
 A(N,X) is an entry T^s(mu), 1 <= s <= k-1, of a wave with
@@ -30,6 +53,26 @@ column above reports how many were dropped (at most one per run in
 practice).  Any finite computation must either discard it or
 extend the prefix, since its Prm set is not yet determined.
 
-115/115 containment checks passed
+In the table above N counts HALF-STEPS, as in the paper's map;
+the corollary's N counts odd states, so the two prefixes differ in
+length.  The counts here are illustrative, not an instance of it.
+
+MATHEMATICAL vs PREFIX-ONLY CLASSIFICATION: the last column
+counts the same ascending edges but classifies each containing
+wave by its COMPLETE generated prime set, read off the known
+continuation of these finite orbits.  It is always >= |A(N,X)|,
+and that is the only direction a finite computation can have: the
+prefix-only count is a LOWER bound for the L_N of the corollary,
+so no computation here can confirm or refute L_N = o(N).
+
+REGRESSION, the wave 7 -> 11 -> 17 -> 26 (mu=7, k=3,
+Prm(7)={2,3,11,13,17}, I=17), odd prefix (7,11) observed:
+  X=13: the successor 11 is below the cutoff, the complete wave is
+        not (I=17>13), so the edge is NOT counted mathematically;
+  X=17: the complete wave qualifies (I=17<=17) and the edge IS
+        counted mathematically, while the prefix-only pass must
+        still discard the wave as unfinished.
+
+159/159 containment and regression checks passed
 FINITE OBSERVATION: these orbits all reach 1; no divergent orbit
 is available to compute with.
