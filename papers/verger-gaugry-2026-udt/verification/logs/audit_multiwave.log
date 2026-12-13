@@ -1,0 +1,72 @@
+PART A -- the majorant and the constants
+   rho*  = 0.502391165410617775093071432447921397007021345659280588074625
+   rank  = 0.393833667648457905902790428842222690360448630371750488117712
+   c*    = 0.578846302757585320145560152177168077509613606158702156828890
+   P161 Thm 1 coefficient 1/(2c) = 0.365211355154592549564250832380427900639320008471163783429903
+   margin rho* - 1/2 = 0.002391165410617775093071432447921397007021345659280588074625
+   rank gain over P161 = 0.028622312493865356338539596461794789721128621900586704687809
+PART A -- single wave
+PART B -- two waves
+PART C -- many waves
+
+         252  A1 3 divides no output
+         252  A1 k = v_2(mu+1)
+         252  A1 only the last output is even
+         252  A1 wave top
+         252  A1 x_s = T^s(mu)
+           1  A10 c* = 0.578846302757585...
+           1  A10 rank = 0.393833667648457...
+           1  A10 rho* = 0.502391165410617...
+           1  A10 rho* exceeds 1/2
+           1  A10 the margin over 1/2 is thin
+           1  A10 the rank refinement beats P161 Theorem 1
+       1,890  A2 lcm divides the product
+       1,890  A2 prod/lcm divides prod_{h<m} (3^h-2^h)
+       1,247  A3 occurrences lie in one class mod ord_p(3/2)
+         252  A3 only 2 among the small primes
+         252  A3 the prime 2 divides exactly one output
+       1,247  A4 divisibility of M_h is exactly by d | h
+       1,247  A4 ord_p(3/2) divides p-1
+       1,247  A4 p > d, so p never divides d
+       1,247  A4 p^b | M_h iff d_b | h  (b=1)
+         449  A5 LTE sum_{h<k} v_p(M_h) = f v_p(M_d) + v_p(f!)
+         449  A5 cost <= charge
+         449  A6 v_p(M_d) = v_p(Phi_d(3,2)) when ord_p = d
+         252  A7 lcm <= product of r largest outputs
+         252  A7 lcm <= product of rank-many outputs
+         252  A7 rank <= min(k, r)
+       2,400  A8 g v <= 1/2 + (g-1/2)(2v-1)_+ with g = gamma(d/k)
+         600  A9 (2 phi(d)/d - 1) <= b_d
+       2,400  A9 gamma lies in (1/2, 1]
+           1  A9 the mean of b_d over a period is exactly 412/1225
+       4,052  B1 2^d mu_j = 3^o mu_i + C
+       4,052  B1 d is the number of half-steps
+       4,052  B1 o is the number of odd steps
+       4,052  B2 C <= 2^{d-o}(3^o - 2^o)
+       4,052  B3 gcd | E, a=1, b=1
+       4,052  B3 gcd | E, a=1, b=3
+       4,052  B3 gcd | E, a=3, b=1
+       4,052  B3 gcd | E, a=3, b=3
+       4,052  B4 E(a=1,b=1) is nonzero
+       4,052  B4 E(a=1,b=3) is nonzero
+       4,052  B4 E(a=3,b=1) is nonzero
+       4,052  B4 E(a=3,b=3) is nonzero
+       4,052  B5 an intervening even step: o < d
+       4,052  B5 d exceeds the height of wave i
+       4,052  B6 gcd(M_i,M_j) | prod of the four gcds
+       4,052  B7 gcd(M_i,M_j) <= 3^{4(d+2)}
+      16,208  B7 |E| <= 3^{d+2}
+       4,052  B8 sharper: gcd <= 9 (3^{o+1} 2^{d-o})^4
+       4,052  B8 the split bound strictly improves 4(d+2)ln3
+      16,208  B8 |E| <= 3 * 3^{o+1} 2^{d-o}
+         124  C1 sum m_p^2 w_p = sum m_p w_p + 2 sum_{i<j} w(rad gcd(M_i,M_j))
+         124  C1 weighted Cauchy-Schwarz, exact rational weights
+         713  C2 supp(M_i) inside P_i
+         713  C3 consecutive, hence coprime
+         713  C3 x_1 + 1 = 3(mu+1)/2
+         713  C3 x_1 coprime to the odd part u
+
+ALL 127,741 CHECKS PASSED
+Finite checks of identities and of the finite inequalities inside
+which the limits are taken. No asymptotic claim and no abc-conditional
+claim is tested here.
