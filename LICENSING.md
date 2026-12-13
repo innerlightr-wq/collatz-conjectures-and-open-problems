@@ -6,7 +6,7 @@ the original material listed below.
 | What | Which files | Licence |
 |---|---|---|
 | Original verification code | `papers/*/verification/scripts/*.py`, `papers/*/verification/run_all.sh` | [MIT](LICENSE-MIT) |
-| Original exposition | `README.md`, `TEMPLATE.md`, `LICENSING.md`, every `papers/*/README.md`, `BIBLIOGRAPHY.md`, `PROGRESS.md`, and the TeX sources and PDFs under `papers/*/conjecture-*/` | [CC BY 4.0](LICENSE-CC-BY-4.0) |
+| Original exposition | `README.md`, `TEMPLATE.md`, `LICENSING.md`, every `papers/*/README.md`, `BIBLIOGRAPHY.md`, `PROGRESS.md`, `DENSITY_REFINEMENTS.md`, and the TeX sources and PDFs under `papers/*/conjecture-*/` | [CC BY 4.0](LICENSE-CC-BY-4.0) |
 | Generated reference logs | `papers/*/verification/logs/*.log` | MIT, as output of the scripts |
 
 Attribution for the CC BY 4.0 material: *Elias De Jesús,

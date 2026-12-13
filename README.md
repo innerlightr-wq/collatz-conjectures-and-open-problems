@@ -13,19 +13,27 @@ This repository makes **no claim about the Collatz conjecture itself**.
 | Source | Conjecture | Question in plain language | Status | Status date / source | Result | Verification |
 |---|---|---|---|---|---|---|
 | Verger-Gaugry, *UDT* **21** (2026) 1–9 — [doi](https://doi.org/10.66833/udt-2026-0001), [arXiv v1](https://arxiv.org/abs/2611.14569v1) | **3.2** | Can a divergent trajectory generate only finitely many primes from its wave-minima? | **Proved in prior work; independently rederived here** | 20 Nov 2026 — rStation Paper 138 v1 (13 Nov 2026), paragraphs after Cor. 6 / eq. (33) | [proof](papers/verger-gaugry-2026-udt/conjecture-3.2/proof.pdf) | [scripts + logs](papers/verger-gaugry-2026-udt/verification) |
-| Verger-Gaugry, *UDT* **21** (2026) 1–9 | **3.1** | Does density zero force a trajectory to be finite or to end in a cycle? | **Open in the sources checked** — with a proved restriction on any counterexample | 20 Nov 2026 — posed in the source; Paper 138 v1 states it does not resolve it | [progress report](papers/verger-gaugry-2026-udt/conjecture-3.1/PROGRESS.md) · [corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf) | [scripts + logs](papers/verger-gaugry-2026-udt/verification) |
+| Verger-Gaugry, *UDT* **21** (2026) 1–9 | **3.1** | Does density zero force a trajectory to be finite or to end in a cycle? | **Open in the sources checked** — with a proved restriction on any counterexample, sharpened 12 Dec 2026 | 12 Dec 2026 — posed in the source; Paper 138 v1 states it does not resolve it; no later source located that resolves it | [refinements](papers/verger-gaugry-2026-udt/conjecture-3.1/DENSITY_REFINEMENTS.md) · [progress report](papers/verger-gaugry-2026-udt/conjecture-3.1/PROGRESS.md) · [corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf) | [scripts + logs](papers/verger-gaugry-2026-udt/verification) |
 
 A counterexample to 3.1 would have to be a divergent orbit in which, for every
 constant `C`, essentially all ascending steps — and at least 41.5% of all
 steps — sit in waves generating a prime larger than `C(log N)^{3/2}`. Without
-any hypothesis on the density, at least 1.78% of all transitions of any
+any hypothesis on the density, at least **36.22%** of all transitions of any
 divergent orbit must be ascending steps in waves generating a prime above
-`(log N)^{3/2}`
-([corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf), 9 pp).
+`(log N)^{3/2}`, and the number of distinct visible primes satisfies
+`|U(X)| ≥ (0.2066938468… + o(1))·ln X/lnln X`
+([refinements](papers/verger-gaugry-2026-udt/conjecture-3.1/DENSITY_REFINEMENTS.md),
+12 Dec 2026; the earlier figure was 1.78%, in the
+[corollary](papers/verger-gaugry-2026-udt/conjecture-3.1/corollary.pdf), 9 pp).
 For a seed that follows the aligned two-block family `A = 111100`,
-`B = 111010` forever — whether one exists is open — the same corollary gives
-10.27% of all transitions and 20.55% of all waves above the cutoff, again with
-no hypothesis on the density.
+`B = 111010` forever — whether one exists is open — the proportion of waves
+above the cutoff tends to **1** and at least **50%** of all transitions ascend
+in such waves, again with no hypothesis on the density; the corollary's
+density-free figures were 10.27% and 20.55%.
+
+None of this bounds the density from below, and Conjecture 3.1 remains open:
+`δ_T > 0` needs `|U(X)|` of order `π(X) ~ X/log X`, and every bound above is
+logarithmic in `X` or counts edges rather than distinct primes.
 
 Conjecture 3.2 was settled in prior work: the first-step argument in the
 paragraphs immediately following Corollary 6 (equation (33)) of

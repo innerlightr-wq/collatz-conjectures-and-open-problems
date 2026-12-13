@@ -1,5 +1,12 @@
 # Conjecture 3.1 (density) — progress report
 
+> **Read [`DENSITY_REFINEMENTS.md`](DENSITY_REFINEMENTS.md) first (12 December
+> 2026).** It supersedes the `1.78%`, `10.27%` and `20.55%` figures below,
+> adds an unconditional lower bound on the number of visible primes, and records
+> a same-orbit reduction of Conjecture 3.1 and a conditional abc criterion.
+> Conjecture 3.1 is still **open**; the superseded derivations are kept here as
+> the historical record.
+
 **Status: open in the sources checked** (status date 20 November 2026;
 sources: Verger-Gaugry, UDT 21 (2026) 1–9, doi:10.66833/udt-2026-0001 and
 arXiv:2611.14569v1 — only v1 exists; rStation Paper 138 v1, 13 Nov 2026, which
@@ -142,7 +149,15 @@ divergent positive orbit:
 In words: **at least 1.78% of all odd-to-odd transitions, in the lower limit,
 are ascending transitions lying in waves that generate a prime above
 `(log N)^{3/2}`** (natural logarithm, `C = 1`) — whatever the orbit's prime
-density. The deduction uses Paper 138 twice: equation (34) for `δ_*` and
+density.
+
+> **Superseded, 12 December 2026.** The constant `1.78%` is now improved to
+> **`2 − log₂3 − w(2−log₂3)/24 = 36.22%`**, with `w(a) = ln3 + a·ln(3/2)`, by an
+> argument that does not use Paper 138 equation (6) at all. See
+> [`DENSITY_REFINEMENTS.md`](DENSITY_REFINEMENTS.md) §3. The derivation below is
+> kept as the historical record of how the figure was first obtained, and its
+> `(log(9/2)/24)^{1/3}` is still what the aligned-family figures of the section
+> further down were computed from. The deduction uses Paper 138 twice: equation (34) for `δ_*` and
 equation (6) for the bound on `a_1`. The 41.5% figure above stays tied to
 `δ = 0`; 1.78% is what survives for every density.
 ([`corollary.pdf`](corollary.pdf), Remark 7.)
@@ -230,6 +245,14 @@ where `V_q(C)` counts the waves with `I_j ≤ X_N`. With `C = 1` and
 |---|---|---|
 | `liminf (K_N − L_N)/(N−1) ≥ 1/2 − b` | `0.1027904809996524…` ≥ **10.27%** | all `N−1` odd-to-odd transitions |
 | `liminf (q − V_q(1))/q ≥ 1 − 2b` | `0.2055809619993048…` ≥ **20.55%** | the `q` complete waves (= blocks) |
+
+> **Superseded, 12 December 2026.** Both figures are now density-free at the
+> values they previously reached only under `δ = 0`: for any seed that follows
+> the family forever, `V_q(X) ≪ X(1 + ln(q/X))`, hence `V_q(1) = o(q)` and the
+> proportion of waves above the cutoff tends to **1**, while at least **50%** of
+> all transitions ascend in such waves — with **no** hypothesis on the density.
+> See [`DENSITY_REFINEMENTS.md`](DENSITY_REFINEMENTS.md) §5. The consequence for
+> the sufficient condition of the last section is recorded there.
 
 Both hold with **no hypothesis on the prime density**. If in addition the orbit
 has density `δ = 0`, the general corollary gives `L_N = o(N)` for every fixed
