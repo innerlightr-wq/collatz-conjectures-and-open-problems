@@ -1,6 +1,8 @@
 # Conjecture 3.1 (density) — progress report
 
-> **Read [`DENSITY_REFINEMENTS.md`](DENSITY_REFINEMENTS.md) first (12 December
+> **Read [`DENSITY_REFINEMENTS.md`](DENSITY_REFINEMENTS.md),
+> [`SINGLE_WAVE_PRIME_BOUNDS.md`](SINGLE_WAVE_PRIME_BOUNDS.md) and
+> [`MULTI_WAVE_PRIME_REUSE.md`](MULTI_WAVE_PRIME_REUSE.md) first (12 December
 > 2026).** It supersedes the `1.78%`, `10.27%` and `20.55%` figures below,
 > adds an unconditional lower bound on the number of visible primes, and records
 > a same-orbit reduction of Conjecture 3.1 and a conditional abc criterion.

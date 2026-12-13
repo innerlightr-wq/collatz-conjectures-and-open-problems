@@ -31,9 +31,23 @@ above the cutoff tends to **1** and at least **50%** of all transitions ascend
 in such waves, again with no hypothesis on the density; the corollary's
 density-free figures were 10.27% and 20.55%.
 
+A single wave of height `k` generates more than `k/2` distinct primes — at
+least `(0.502391165410617… − o(1))k` — and its outputs have multiplicative rank
+at least `(0.393833667648457… − o(1))k`, improving the `0.365211…` that rStation
+Paper 161's Theorem 1 gives directly
+([single-wave bounds](papers/verger-gaugry-2026-udt/conjecture-3.1/SINGLE_WAVE_PRIME_BOUNDS.md)).
+Across waves, the prime supports of two wave minima `d` half-steps apart overlap
+in at most `4(d+2)log 3`, which feeds a second-moment count of their union
+([multi-wave reuse](papers/verger-gaugry-2026-udt/conjecture-3.1/MULTI_WAVE_PRIME_REUSE.md)).
+
 None of this bounds the density from below, and Conjecture 3.1 remains open:
-`δ_T > 0` needs `|U(X)|` of order `π(X) ~ X/log X`, and every bound above is
-logarithmic in `X` or counts edges rather than distinct primes.
+`δ_T > 0` needs `|U(X)|` of order `π(X) ~ X/log X`, and every unconditional
+bound above is logarithmic in `X` or counts edges, waves or per-wave primes
+rather than distinct primes across the trajectory. **Assuming abc**, the
+multi-wave count does reduce the problem to a sharply posed smoothness question
+— one short window of `≍√H` simultaneously eligible waves, infinitely often —
+which is strictly weaker than the positive-frequency condition it replaces but
+is not known to hold.
 
 Conjecture 3.2 was settled in prior work: the first-step argument in the
 paragraphs immediately following Corollary 6 (equation (33)) of
