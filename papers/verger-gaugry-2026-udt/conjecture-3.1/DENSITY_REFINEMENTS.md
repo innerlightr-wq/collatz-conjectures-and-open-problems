@@ -195,9 +195,12 @@ bound `rank⟨A_N⟩·lnln N/(ln N)^{3/2} ≥ κ·δ^{3/2}` with
 `κ = 4√6/(3√D₀)`, combined with `rank ≤ |U(X)| ≤ π(X)`; that route loses a
 `3/2` power of the density. R1 does not use eq. (6): it bounds `ln M` against an
 entropy budget directly. With `V` in place of `W` the same argument already
-gives `b ≤ D₀/24 = 6.27%`, so **most of the gain is the selected-index window,
-not the cheaper carry bound**; (I-b) then improves `6.27% → 5.28%` in the
-subtracted term.
+gives `b ≤ D₀/24 = 6.27%`, i.e. the bound `35.24%`, so **most of the gain is
+the selected-index window, not the cheaper carry bound**; (I-b) then improves
+the subtracted term from `6.27%` to `5.28%`, i.e. `35.24% → 36.22%`. Both halves
+of `V` and `W` are sums of per-edge costs — `ln(3·2^{e−1})` and
+`ln max(3,2^e)` respectively — and the second is at most the first edge by
+edge, with equality exactly at ascents.
 
 **What it improves.** The subtracted term, from `(D₀/24)^{1/3} = 0.3972` to
 `w(d)/24 = 0.0528` — a factor `7.5` — moving the unconditional figure from

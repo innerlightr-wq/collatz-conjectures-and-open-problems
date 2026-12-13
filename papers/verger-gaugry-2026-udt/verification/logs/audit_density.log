@@ -1,0 +1,65 @@
+constants
+   d                 = 0.415037499278843818546261056052183491241
+   w(d)              = 1.266895513182148297004433584743885585561
+   d - w(d)/24       = 0.3622501862295876395044096566878549251760   (note (5), 36.22%)
+   d/(alpha w(d))    = 0.2066938468233930369906345485257775959665   (note (4), 0.2067)
+   d - (D0/24)^(1/3) = 0.0178279802784962511434748728750598755528   (repository, 1.78%)
+(1) the two carry bounds
+(2) the cost of a prefix, cleared of logarithms
+(3) the harmonic ledger, with adversarial selections
+(6),(7) the compressed-window inequality
+(Q) automatic qualification of a complete wave below the crossing
+(E) the abc pair u = 3(mu+1)/2 and u-1 = T(mu)
+(AF) the aligned two-block family, with terminal oddness
+
+      19,562  (1) C > 0
+      50,078  (1) affine identity 2^{s_n} q_j = 3^n q_i + C
+      50,078  (1) gcd divides C, exactly
+      50,078  (1) gcd(q_i,q_j) | C
+      19,562  (1a) C < 3^n 2^{s_n-n}
+      19,562  (1b) C <= 2 prod max(3,2^e)
+         971  (2) 2^{s_n} <= 3^n q_0 prod(1+1/(3q_i)) up to rounding
+         971  (2) exact: 2^{s_n} <= 3^n q_0 prod(1+1/(3 q_i))
+         971  (2) s_n >= 2n - K
+         971  (2) telescoped identity exact
+      33,876  (3) rank 1: p^{v_1} <= B
+      13,100  (3) rank j: p^{v_j (j-1)} <= 2^{j-1} exp(Cost)
+           1  (4) constant 0.2066938468
+           1  (5) constant 0.3622501862295877
+       1,568  (6) exact exponentiated form of S_k <= R/L+R/M+v(L^2-1)/(6kl)
+       1,568  (6) nontrivial instances
+      20,653  (6A) z^{uk} <= 2 * gap cost, for every sharing pair
+      53,316  (6B) L M S_k - R(M+L-1) <= windowed pair incidences
+      13,329  (7) integer cube root
+      18,434  (AF) 64 m' = 81 m + c
+       2,046  (AF) a positive seed exists for every word
+      18,434  (AF) at least two ascending edges per block
+      18,434  (AF) exponent word of the block
+      18,434  (AF) four valuations summing to six
+       2,046  (AF) m_j <= rho^j (m_0 + 73/17)
+      18,434  (AF) residue 15 or 7 mod 64
+       2,046  (AF) rho^j m_0 <= m_j
+       2,046  (AF) terminal state odd (the extra parity bit)
+       2,046  (AF) the block recurrence, h steps
+      12,805  (E) T(mu) shape
+      12,805  (E) rad(abc) <= prod of the pool
+      12,805  (E) supp(u) inside the wave pool
+      12,805  (E) supp(u-1) inside the wave pool
+      12,805  (E) u = 3(mu+1)/2 is an integer
+      12,805  (E) u and u-1 coprime
+      12,805  (E) u-1 = (3mu+1)/2 = T(mu)
+       9,234  (Q) (3/2)^k (mu+1) <= (mu+1)^2 trivially
+       9,234  (Q) 2^k <= mu+1, the only input to (3/2)^k(mu+1) <= (mu+1)^alpha
+       9,234  (Q) k = v_2(mu+1)
+       9,234  (Q) max P_j <= max(mu+1, wave top)
+       9,234  (Q) mu+1 < 2^h  ==>  max P_j <= 3^h
+       9,234  (Q) mu+1 >= 2^k
+       9,234  (Q) wave top shape
+           4  a - w(a)/24 increasing
+           4  a/w(a) increasing
+           1  repo constant 0.0178279802784963
+           1  w(d) < log(9/2): the second carry bound is cheaper
+
+ALL 606,899 CHECKS PASSED
+Finite checks only: identities and the finite inequalities the
+limits are taken in. No asymptotic claim is tested here.
